@@ -1,902 +1,1602 @@
 [
   {
     "sno": 1,
+    "codeNo": "SPSN-0001",
     "name": "5-hydroxy-3,9-dimethoxy-7H-benzo[c]fluoren-7-one",
     "cas": "318487-86-4",
     "hasCas": true,
     "intermediateOf": "Potential for OLEDs",
     "category": "Speciality Molecules (OLEDs)",
-    "structureImage": "/images/structures/structure_1.png"
+    "structureImage": "/images/structures/catalogue/structure-0001.png"
   },
   {
     "sno": 2,
+    "codeNo": "SPSN-0002",
     "name": "3,9-dimethoxy-7-oxo-7H-benzo[c]fluoren-5-yl acetate",
     "cas": "858790-82-6",
     "hasCas": true,
     "intermediateOf": "Potential for OLEDs",
     "category": "Speciality Molecules (OLEDs)",
-    "structureImage": "/images/structures/structure_2.png"
+    "structureImage": "/images/structures/catalogue/structure-0002.png"
   },
   {
     "sno": 3,
+    "codeNo": "SPSN-0003",
     "name": "9-bromo-2,3-dimethoxy-7,7-dimethyl-7H-benzo[c]fluoren-5-ol",
     "cas": "912260-81-2",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_3.png"
+    "structureImage": "/images/structures/catalogue/structure-0003.png"
   },
   {
     "sno": 4,
+    "codeNo": "SPSN-0004",
     "name": "9-bromo-3-methoxy-7,7-dipropyl-7H-benzo[c]fluoren-5-ol",
     "cas": "Available on Enquiry",
     "hasCas": false,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_4.png"
+    "structureImage": "/images/structures/catalogue/structure-0004.png"
   },
   {
     "sno": 5,
+    "codeNo": "SPSN-0005",
     "name": "1,1-bis (4-methoxy phenyl) prop-2-yn-1-ol",
     "cas": "101597-25-5",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_5.png"
+    "structureImage": "/images/structures/catalogue/structure-0005.png"
   },
   {
-    "sno": 10,
+    "sno": 6,
+    "codeNo": "SPSN-0006",
     "name": "1-(4-fluorophenyl)-1-(4-methoxyphenyl) prop-2-yn-1-ol",
     "cas": "1430750-88-1",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_10.png"
+    "structureImage": "/images/structures/catalogue/structure-0006.png"
   },
   {
-    "sno": 11,
+    "sno": 7,
+    "codeNo": "SPSN-0007",
     "name": "1-(4-methoxyphenyl)-1-phenylprop-2-yn-1-ol",
     "cas": "13632-62-7",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_11.png"
+    "structureImage": "/images/structures/catalogue/structure-0007.png"
   },
   {
-    "sno": 12,
+    "sno": 8,
+    "codeNo": "SPSN-0008",
     "name": "piperazine-2,6-dione",
     "cas": "4774-22-5",
     "hasCas": true,
     "intermediateOf": "Dexrazoxane intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_12.png"
+    "structureImage": "/images/structures/catalogue/structure-0008.png"
   },
   {
-    "sno": 13,
+    "sno": 9,
+    "codeNo": "SPSN-0009",
     "name": "1-benzyl-4-methylpiperidin-3-ol",
     "cas": "384338-20-9",
     "hasCas": true,
     "intermediateOf": "Tofacitinib intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_13.png"
+    "structureImage": "/images/structures/catalogue/structure-0009.png"
   },
   {
-    "sno": 14,
+    "sno": 10,
+    "codeNo": "SPSN-0010",
     "name": "1-benzyl-4-methylpiperidin-3-one",
     "cas": "32018-96-5",
     "hasCas": true,
     "intermediateOf": "Tofacitinib intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_14.png"
+    "structureImage": "/images/structures/catalogue/structure-0010.png"
   },
   {
-    "sno": 15,
+    "sno": 11,
+    "codeNo": "SPSN-0011",
     "name": "(3R,4R)-1-Benzyl-N,4-dimethylpiperidin-3-amine",
     "cas": "477600-70-7",
     "hasCas": true,
     "intermediateOf": "Tofacitinib intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_15.png"
+    "structureImage": "/images/structures/catalogue/structure-0011.png"
   },
   {
-    "sno": 16,
+    "sno": 12,
+    "codeNo": "SPSN-0012",
     "name": "N-Methyl-N-((3R,4R)-4-methyl piperidin-3-yl)-7H-pyrrolo[2,3-d] pyrimidin-4-amine",
     "cas": "477600-74-1",
     "hasCas": true,
     "intermediateOf": "Tofacitinib intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_16.png"
+    "structureImage": "/images/structures/catalogue/structure-0012.png"
   },
   {
-    "sno": 17,
+    "sno": 13,
+    "codeNo": "SPSN-0013",
     "name": "tert-Butyl 4-(2-Ethoxy-2-oxoethylidene) piperidine-1-carboxylate",
     "cas": "135716-08-4",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_17.png"
+    "structureImage": "/images/structures/catalogue/structure-0013.png"
   },
   {
-    "sno": 18,
+    "sno": 14,
+    "codeNo": "SPSN-0014",
     "name": "tert-butyl 4-amino-4-(2-ethoxy-2-oxoethyl) piperidine-1-carboxylate",
     "cas": "1333222-34-6",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_18.png"
+    "structureImage": "/images/structures/catalogue/structure-0014.png"
   },
   {
-    "sno": 19,
+    "sno": 15,
+    "codeNo": "SPSN-0015",
     "name": "1-benzyl 2-methyl 4-oxocyclopentane-1,2-dicarboxylate",
     "cas": "362488-92-4",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_19.png"
+    "structureImage": "/images/structures/catalogue/structure-0015.png"
   },
   {
-    "sno": 20,
-    "name": "methyl 2-(((benzyloxy) carbonyl) amino)-4-oxocyclopentanecarboxylate",
+    "sno": 16,
+    "codeNo": "SPSN-0016",
+    "name": "methyl 2-(((benzyloxy) carbonyl) amino)-4-oxocyclopentanecarboxyl ate",
     "cas": "164916-54-5",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_20.png"
+    "structureImage": "/images/structures/catalogue/structure-0016.png"
   },
   {
-    "sno": 21,
+    "sno": 17,
+    "codeNo": "SPSN-0017",
     "name": "(1R,5S,6s)-3-benzyl-3-azabicyclo [3.1.0] hexan-6-amine",
     "cas": "151860-17-2",
     "hasCas": true,
     "intermediateOf": "Alatrofloxacin intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_21.png"
+    "structureImage": "/images/structures/catalogue/structure-0017.png"
   },
   {
-    "sno": 22,
+    "sno": 18,
+    "codeNo": "SPSN-0018",
     "name": "(1R,5S,6s)-tert-butyl 6-amino-3-azabicyclo [3.1.0] hexane-3-carboxylate",
     "cas": "273206-92-1",
     "hasCas": true,
     "intermediateOf": "Alatrofloxacin intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_22.png"
+    "structureImage": "/images/structures/catalogue/structure-0018.png"
   },
   {
-    "sno": 23,
-    "name": "2-(5-bromopyridin-3-yl) quinuclidine",
-    "cas": "Available on Enquiry",
-    "hasCas": false,
-    "intermediateOf": "Speciality Synthesis",
-    "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_23.png"
-  },
-  {
-    "sno": 24,
+    "sno": 19,
+    "codeNo": "SPSN-0019",
     "name": "Hexan-2-one",
     "cas": "591-78-6",
     "hasCas": true,
     "intermediateOf": "Misoprostol intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_24.png"
+    "structureImage": "/images/structures/catalogue/structure-0019.png"
   },
   {
-    "sno": 25,
+    "sno": 20,
+    "codeNo": "SPSN-0020",
     "name": "4-methyloct-1-yn-4-ol",
     "cas": "22128-43-4",
     "hasCas": true,
     "intermediateOf": "Misoprostol intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_25.png"
+    "structureImage": "/images/structures/catalogue/structure-0020.png"
   },
   {
-    "sno": 26,
+    "sno": 21,
+    "codeNo": "SPSN-0021",
     "name": "((1-iodo-4-methyloct-1-en-4-yl) oxy) trimethyl silane",
     "cas": "106089-11-6",
     "hasCas": true,
     "intermediateOf": "Misoprostol intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_26.png"
+    "structureImage": "/images/structures/catalogue/structure-0021.png"
   },
   {
-    "sno": 27,
-    "name": "Methyl 7-(5-oxo-3-((triethyl silyl) oxy) cyclopent-1-en-1-yl) heptanoate",
+    "sno": 22,
+    "codeNo": "SPSN-0022",
+    "name": "Methyl 7-(5-oxo-3-((triethyl silyl) oxy) cyclopent -1-en-1-yl) heptanoate",
     "cas": "118456-54-5",
     "hasCas": true,
     "intermediateOf": "Misoprostol intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_27.png"
+    "structureImage": "/images/structures/catalogue/structure-0022.png"
   },
   {
-    "sno": 28,
-    "name": "(3aR,4R,6aS)-4-(((tert-butyldimethylsilyl) oxy) methyl)-2,2-dimethyl tetrahydro-4H- [1,3]dioxolo[4,5-c]pyrrole",
+    "sno": 23,
+    "codeNo": "SPSN-0023",
+    "name": "(3aR,4R,6aS)-4-(((tert-butyldimethylsilyl) oxy) methyl)-2,2-dimethyl tetrahydro-4H-[1,3]dioxolo[4,5-c]pyrrole",
     "cas": "153172-31-7",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_28.png"
+    "structureImage": "/images/structures/catalogue/structure-0023.png"
   },
   {
-    "sno": 29,
+    "sno": 24,
+    "codeNo": "SPSN-0024",
     "name": "tert-Butyl(((3as,4R,6ar)-2,2-dimethyl tetrahydro thieno [3,4-d][1,3] dioxol-4-yl) methoxy) dimethylsilane",
     "cas": "875753-49-4",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_29.png"
+    "structureImage": "/images/structures/catalogue/structure-0024.png"
   },
   {
-    "sno": 30,
+    "sno": 25,
+    "codeNo": "SPSN-0025",
     "name": "4-Chloropicolinic acid",
     "cas": "5470-22-4",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_30.png"
+    "structureImage": "/images/structures/catalogue/structure-0025.png"
   },
   {
-    "sno": 31,
+    "sno": 26,
+    "codeNo": "SPSN-0026",
     "name": "Methyl 4-chloropicolinate",
     "cas": "24484-93-3",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_31.png"
+    "structureImage": "/images/structures/catalogue/structure-0026.png"
   },
   {
-    "sno": 32,
+    "sno": 27,
+    "codeNo": "SPSN-0027",
     "name": "4-chloropicolinamide",
     "cas": "99586-65-9",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_32.png"
+    "structureImage": "/images/structures/catalogue/structure-0027.png"
   },
   {
-    "sno": 33,
+    "sno": 28,
+    "codeNo": "SPSN-0028",
     "name": "4-chloropicolinonitrile",
     "cas": "19235-89-3",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_33.png"
+    "structureImage": "/images/structures/catalogue/structure-0028.png"
   },
   {
-    "sno": 34,
+    "sno": 29,
+    "codeNo": "SPSN-0029",
     "name": "3-fluoropicolinonitrile",
     "cas": "97509-75-6",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_34.png"
+    "structureImage": "/images/structures/catalogue/structure-0029.png"
   },
   {
-    "sno": 35,
+    "sno": 30,
+    "codeNo": "SPSN-0030",
     "name": "3-oxocyclobutanecarboxylic acid",
     "cas": "23761-23-1",
     "hasCas": true,
     "intermediateOf": "Abrocitinib intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_35.png"
+    "structureImage": "/images/structures/catalogue/structure-0030.png"
   },
   {
-    "sno": 36,
+    "sno": 31,
+    "codeNo": "SPSN-0031",
     "name": "2-chloro-11,11-diphenyl-11H-benzo[b]fluorene",
     "cas": "Available on Enquiry",
     "hasCas": false,
     "intermediateOf": "(OLEDs)",
     "category": "Speciality Molecules (OLEDs)",
-    "structureImage": "/images/structures/structure_36.png"
+    "structureImage": "/images/structures/catalogue/structure-0031.png"
   },
   {
-    "sno": 37,
+    "sno": 32,
+    "codeNo": "SPSN-0032",
     "name": "N-(naphthalen-2-yl)-11,11-diphenyl-11H-benzo[b]fluoren-2-amine",
     "cas": "Available on Enquiry",
     "hasCas": false,
     "intermediateOf": "(OLEDs)",
     "category": "Speciality Molecules (OLEDs)",
-    "structureImage": "/images/structures/structure_37.png"
+    "structureImage": "/images/structures/catalogue/structure-0032.png"
   },
   {
-    "sno": 38,
-    "name": "N-(naphthalen-2-yl)-N,11,11-triphenyl-11H-benzo[b]fluoren-2-amine",
+    "sno": 33,
+    "codeNo": "SPSN-0033",
+    "name": "N-(naphthalen-2-yl)-N,11,11-triphenyl -11H-benzo[b]fluoren-2-amine",
     "cas": "Available on Enquiry",
     "hasCas": false,
     "intermediateOf": "(OLEDs)",
     "category": "Speciality Molecules (OLEDs)",
-    "structureImage": "/images/structures/structure_38.png"
+    "structureImage": "/images/structures/catalogue/structure-0033.png"
   },
   {
-    "sno": 39,
+    "sno": 34,
+    "codeNo": "SPSN-0034",
     "name": "Methyl 3-(4-chlorophenyl) propanoate",
     "cas": "50561-69-8",
     "hasCas": true,
     "intermediateOf": "Pitolisant intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_39.png"
+    "structureImage": "/images/structures/catalogue/structure-0034.png"
   },
   {
-    "sno": 40,
+    "sno": 35,
+    "codeNo": "SPSN-0035",
     "name": "3-(4-chlorophenyl) propan-1-ol",
     "cas": "6282-88-8",
     "hasCas": true,
     "intermediateOf": "Pitolisant intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_40.png"
+    "structureImage": "/images/structures/catalogue/structure-0035.png"
   },
   {
-    "sno": 41,
+    "sno": 36,
+    "codeNo": "SPSN-0036",
     "name": "3-methylfuran-2,5-dione",
     "cas": "616-02-4",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_41.png"
+    "structureImage": "/images/structures/catalogue/structure-0036.png"
   },
   {
-    "sno": 42,
+    "sno": 37,
+    "codeNo": "SPSN-0037",
     "name": "2-oxo-2-phenylacetic acid",
     "cas": "611-73-4",
     "hasCas": true,
     "intermediateOf": "Glycopyrronium bromide intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_42.png"
+    "structureImage": "/images/structures/catalogue/structure-0037.png"
   },
   {
-    "sno": 43,
+    "sno": 38,
+    "codeNo": "SPSN-0038",
     "name": "Cyclopentylmagnesium bromide",
     "cas": "33240-34-5",
     "hasCas": true,
     "intermediateOf": "Glycopyrronium bromide intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_43.png"
+    "structureImage": "/images/structures/catalogue/structure-0038.png"
   },
   {
-    "sno": 44,
+    "sno": 39,
+    "codeNo": "SPSN-0039",
     "name": "2-Cyclopentyl-2-hydroxy-2-phenylacetic acid",
     "cas": "427-49-6",
     "hasCas": true,
     "intermediateOf": "Glycopyrronium bromide intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_44.png"
+    "structureImage": "/images/structures/catalogue/structure-0039.png"
   },
   {
-    "sno": 45,
+    "sno": 40,
+    "codeNo": "SPSN-0040",
     "name": "1-methylpyrrolidin-3-ol",
     "cas": "13220-33-2",
     "hasCas": true,
     "intermediateOf": "Glycopyrronium bromide intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_45.png"
+    "structureImage": "/images/structures/catalogue/structure-0040.png"
   },
   {
-    "sno": 46,
+    "sno": 41,
+    "codeNo": "SPSN-0041",
     "name": "1-(4-methoxyphenyl)-2-methylpropan-2-amine",
     "cas": "56490-94-9",
     "hasCas": true,
     "intermediateOf": "Mebeverine intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_46.png"
+    "structureImage": "/images/structures/catalogue/structure-0041.png"
   },
   {
-    "sno": 47,
+    "sno": 42,
+    "codeNo": "SPSN-0042",
     "name": "4-(2-amino-2-methylpropyl) phenol",
     "cas": "51706-55-9",
     "hasCas": true,
     "intermediateOf": "Mebeverine intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_47.png"
+    "structureImage": "/images/structures/catalogue/structure-0042.png"
   },
   {
-    "sno": 48,
+    "sno": 43,
+    "codeNo": "SPSN-0043",
     "name": "1H-indazole-3-carboxylic acid",
     "cas": "4498-67-3",
     "hasCas": true,
     "intermediateOf": "Granisetron intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_48.png"
+    "structureImage": "/images/structures/catalogue/structure-0043.png"
   },
   {
-    "sno": 49,
+    "sno": 44,
+    "codeNo": "SPSN-0044",
     "name": "1-methyl-1H-indazole-3-carboxylic acid",
     "cas": "50890-83-0",
     "hasCas": true,
     "intermediateOf": "Granisetron intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_49.png"
+    "structureImage": "/images/structures/catalogue/structure-0044.png"
   },
   {
-    "sno": 50,
+    "sno": 45,
+    "codeNo": "SPSN-0045",
     "name": "9-Methyl-9-azabicyclo [3.3.1] nonan-3-one",
     "cas": "552-70-5",
     "hasCas": true,
     "intermediateOf": "Granisetron intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_50.png"
+    "structureImage": "/images/structures/catalogue/structure-0045.png"
   },
   {
-    "sno": 51,
+    "sno": 46,
+    "codeNo": "SPSN-0046",
     "name": "9-Methyl-9-azabicyclo [3.3.1] nonan-3-one oxime",
     "cas": "6164-67-6",
     "hasCas": true,
     "intermediateOf": "Granisetron intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_51.png"
+    "structureImage": "/images/structures/catalogue/structure-0046.png"
   },
   {
-    "sno": 52,
+    "sno": 47,
+    "codeNo": "SPSN-0047",
     "name": "Endo-9-Methyl-9-azabicyclo [3.3.1] nonan-3-amine",
     "cas": "76272-56-5",
     "hasCas": true,
     "intermediateOf": "Granisetron intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_52.png"
+    "structureImage": "/images/structures/catalogue/structure-0047.png"
   },
   {
-    "sno": 53,
+    "sno": 48,
+    "codeNo": "SPSN-0048",
     "name": "1-isopropylurea",
     "cas": "691-60-1",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_53.png"
+    "structureImage": "/images/structures/catalogue/structure-0048.png"
   },
   {
-    "sno": 54,
-    "name": "3-(2-methoxyphenoxy)propane-1,2-diol",
+    "sno": 49,
+    "codeNo": "SPSN-0049",
+    "name": "3-(2-methoxyphenoxy) propane-1,2-diol",
     "cas": "93-14-1",
     "hasCas": true,
     "intermediateOf": "Methocarbamol intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_54.png"
+    "structureImage": "/images/structures/catalogue/structure-0049.png"
   },
   {
-    "sno": 55,
+    "sno": 50,
+    "codeNo": "SPSN-0050",
     "name": "4-((2-methoxyphenoxy) methyl)-1,3-dioxolan-2-one",
     "cas": "2049-21-0",
     "hasCas": true,
     "intermediateOf": "Methocarbamol intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_55.png"
+    "structureImage": "/images/structures/catalogue/structure-0050.png"
   },
   {
-    "sno": 56,
+    "sno": 51,
+    "codeNo": "SPSN-0051",
     "name": "2-(2-(2,2,2-trifluoro ethoxy) phenoxy) ethanol",
     "cas": "160969-02-8",
     "hasCas": true,
     "intermediateOf": "Silodosin intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_56.png"
+    "structureImage": "/images/structures/catalogue/structure-0051.png"
   },
   {
-    "sno": 57,
-    "name": "2-(2-(2,2,2-trifluoro ethoxy) phenoxy) ethyl methanesulfonate",
+    "sno": 52,
+    "codeNo": "SPSN-0052",
+    "name": "2-(2-(2,2,2-trifluoro ethoxy) phenoxy) ethyl methane sulfonate",
     "cas": "160969-03-9",
     "hasCas": true,
     "intermediateOf": "Silodosin intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_57.png"
+    "structureImage": "/images/structures/catalogue/structure-0052.png"
   },
   {
-    "sno": 58,
-    "name": "ethyl 3-(indolin-1-yl)propanoate",
+    "sno": 53,
+    "codeNo": "SPSN-0053",
+    "name": "ethyl 3-(indolin-1-yl) propanoate",
     "cas": "887574-27-8",
     "hasCas": true,
     "intermediateOf": "Silodosin intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_58.png"
+    "structureImage": "/images/structures/catalogue/structure-0053.png"
   },
   {
-    "sno": 59,
-    "name": "3-(indolin-1-yl)propan-1-ol",
+    "sno": 54,
+    "codeNo": "SPSN-0054",
+    "name": "3-(indolin-1-yl) propan-1-ol",
     "cas": "Available on Enquiry",
     "hasCas": false,
     "intermediateOf": "Silodosin intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_59.png"
+    "structureImage": "/images/structures/catalogue/structure-0054.png"
   },
   {
-    "sno": 60,
+    "sno": 55,
+    "codeNo": "SPSN-0055",
     "name": "N-(4-bromophenyl) acetamide",
     "cas": "103-88-8",
     "hasCas": true,
     "intermediateOf": "paracetamol",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_60.png"
+    "structureImage": "/images/structures/catalogue/structure-0055.png"
   },
   {
-    "sno": 61,
+    "sno": 56,
+    "codeNo": "SPSN-0056",
     "name": "4-bromoaniline",
     "cas": "106-40-1",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_61.png"
+    "structureImage": "/images/structures/catalogue/structure-0056.png"
   },
   {
-    "sno": 62,
+    "sno": 57,
+    "codeNo": "SPSN-0057",
     "name": "[1,2,4] triazolo[4,3-a] pyridin-3(2H)-one",
     "cas": "6969-71-7",
     "hasCas": true,
     "intermediateOf": "Trazodone intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_62.png"
+    "structureImage": "/images/structures/catalogue/structure-0057.png"
   },
   {
-    "sno": 63,
+    "sno": 58,
+    "codeNo": "SPSN-0058",
     "name": "1-(3-chlorophenyl) piperazine",
     "cas": "6640-24-0",
     "hasCas": true,
     "intermediateOf": "Trazodone intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_63.png"
+    "structureImage": "/images/structures/catalogue/structure-0058.png"
   },
   {
-    "sno": 64,
+    "sno": 59,
+    "codeNo": "SPSN-0059",
     "name": "3-aminopiperidine-2,6-dione",
     "cas": "2353-44-8",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_64.png"
+    "structureImage": "/images/structures/catalogue/structure-0059.png"
   },
   {
-    "sno": 65,
+    "sno": 60,
+    "codeNo": "SPSN-0060",
     "name": "4-hydroxy-3,5-diisopropylbenzoic acid",
     "cas": "13423-73-9",
     "hasCas": true,
     "intermediateOf": "Propofol intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_65.png"
+    "structureImage": "/images/structures/catalogue/structure-0060.png"
   },
   {
-    "sno": 66,
-    "name": "N-(4-((aminooxy)sulfonyl)phenyl) acetamide",
+    "sno": 61,
+    "codeNo": "SPSN-0061",
+    "name": "N-(4-((aminooxy)sulfonyl) phenyl) acetamide",
     "cas": "121-61-9",
     "hasCas": true,
     "intermediateOf": "Sulfametrole intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_66.png"
+    "structureImage": "/images/structures/catalogue/structure-0061.png"
   },
   {
-    "sno": 67,
+    "sno": 62,
+    "codeNo": "SPSN-0062",
     "name": "Disodium beta-Glycerophosphate Pentahydrate",
     "cas": "13408-09-8",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_67.png"
+    "structureImage": "/images/structures/catalogue/structure-0062.png"
   },
   {
-    "sno": 68,
-    "name": "6-Perdeoxy-6-perchloro-\u03b3-cyclodextrin",
+    "sno": 63,
+    "codeNo": "SPSN-0063",
+    "name": "6-Perdeoxy-6-perchloro-γ-cyclodextrin",
     "cas": "173094-60-5",
     "hasCas": true,
     "intermediateOf": "Sugammadex intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_68.png"
+    "structureImage": "/images/structures/catalogue/structure-0063.png"
   },
   {
-    "sno": 69,
+    "sno": 64,
+    "codeNo": "SPSN-0064",
     "name": "2-(4-(4-chlorobenzoyl) phenoxy)-2-methylpropanoic acid",
     "cas": "42017-89-0",
     "hasCas": true,
     "intermediateOf": "Fenofibrate intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_69.png"
+    "structureImage": "/images/structures/catalogue/structure-0064.png"
   },
   {
-    "sno": 70,
+    "sno": 65,
+    "codeNo": "SPSN-0065",
     "name": "2,2'-(5-(bromomethyl)-1,3-phenylene) bis(2-methylpropanenitrile)",
     "cas": "120511-84-4",
     "hasCas": true,
     "intermediateOf": "Anastrozole intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_70.png"
+    "structureImage": "/images/structures/catalogue/structure-0065.png"
   },
   {
-    "sno": 71,
+    "sno": 66,
+    "codeNo": "SPSN-0066",
     "name": "2,2'-(5-methyl-1,3-phenylene) bis(2-methylpropanenitrile)",
     "cas": "120511-72-0",
     "hasCas": true,
     "intermediateOf": "Anastrozole intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_71.png"
+    "structureImage": "/images/structures/catalogue/structure-0066.png"
   },
   {
-    "sno": 72,
+    "sno": 67,
+    "codeNo": "SPSN-0067",
     "name": "N-(4-cyano-3-(trifluoromethyl) phenyl)-2-methyloxirane-2-carboxamide",
     "cas": "90357-51-0",
     "hasCas": true,
     "intermediateOf": "Bicalutamide intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_72.png"
+    "structureImage": "/images/structures/catalogue/structure-0067.png"
   },
   {
-    "sno": 73,
+    "sno": 68,
+    "codeNo": "SPSN-0068",
     "name": "N-(4-cyano-3-(trifluoromethyl) phenyl)-3-((4-fluorophenyl)thio)-2-hydroxy-2-methylpropanamide",
     "cas": "90356-78-8",
     "hasCas": true,
     "intermediateOf": "Bicalutamide intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_73.png"
+    "structureImage": "/images/structures/catalogue/structure-0068.png"
   },
   {
-    "sno": 74,
+    "sno": 69,
+    "codeNo": "SPSN-0069",
     "name": "3-methyl-1-phenyl-1H-pyrazol-5(4H)-one",
     "cas": "89-25-8",
     "hasCas": true,
     "intermediateOf": "Edaravone intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_74.png"
+    "structureImage": "/images/structures/catalogue/structure-0069.png"
   },
   {
-    "sno": 75,
-    "name": "3-(4-nitro-1-oxoisoindolin-2-yl)piperidine-2,6-dione",
+    "sno": 70,
+    "codeNo": "SPSN-0070",
+    "name": "3-(4-nitro-1-oxoisoindolin-2-yl) piperidine-2,6-dione",
     "cas": "827026-45-9",
     "hasCas": true,
-    "intermediateOf": "LENALIDOMIDE intemediate",
+    "intermediateOf": "LENALIDOMIDE intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_75.png"
+    "structureImage": "/images/structures/catalogue/structure-0070.png"
   },
   {
-    "sno": 76,
+    "sno": 71,
+    "codeNo": "SPSN-0071",
     "name": "4,4'-((1H-1,2,4-triazol-1-yl) methylene) dibenzonitrile",
     "cas": "112809-52-6",
     "hasCas": true,
     "intermediateOf": "LETROZOLE intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_76.png"
+    "structureImage": "/images/structures/catalogue/structure-0071.png"
   },
   {
-    "sno": 77,
+    "sno": 72,
+    "codeNo": "SPSN-0072",
     "name": "2-(2,6-dioxopiperidin-3-yl)-4-nitroisoindoline-1,3-dione",
     "cas": "19171-18-7",
     "hasCas": true,
     "intermediateOf": "POMALIDOMIDE intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_77.png"
+    "structureImage": "/images/structures/catalogue/structure-0072.png"
   },
   {
-    "sno": 78,
+    "sno": 73,
+    "codeNo": "SPSN-0073",
     "name": "4-(4-nitrophenyl) morpholin-3-one",
     "cas": "446292-04-2",
     "hasCas": true,
     "intermediateOf": "Rivaroxaban intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_78.png"
+    "structureImage": "/images/structures/catalogue/structure-0073.png"
   },
   {
-    "sno": 79,
+    "sno": 74,
+    "codeNo": "SPSN-0074",
     "name": "4-(4-aminophenyl) morpholin-3-one",
     "cas": "438056-69-0",
     "hasCas": true,
     "intermediateOf": "Rivaroxaban intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_79.png"
+    "structureImage": "/images/structures/catalogue/structure-0074.png"
   },
   {
-    "sno": 80,
+    "sno": 75,
+    "codeNo": "SPSN-0075",
     "name": "(S)-4-(4-(5-(aminomethyl)-2-oxooxazolidin-3-yl) phenyl) morpholin-3-one hydrochloride",
     "cas": "898543-06-1",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_80.png"
+    "structureImage": "/images/structures/catalogue/structure-0075.png"
   },
   {
-    "sno": 81,
-    "name": "(4S,5R)-4-Hydroxy-5-(hydroxymethyl)dihydrofuran-2(3H)-one",
+    "sno": 76,
+    "codeNo": "SPSN-0076",
+    "name": "(4S,5R)-4-Hydroxy-5-(hydroxymethyl) dihydrofuran-2(3H)-one",
     "cas": "34371-14-7",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_81.png"
+    "structureImage": "/images/structures/catalogue/structure-0076.png"
   },
   {
-    "sno": 82,
+    "sno": 77,
+    "codeNo": "SPSN-0077",
     "name": "4-butylbenzene-1,3-diol",
     "cas": "18979-61-8",
     "hasCas": true,
     "intermediateOf": "used in skincare products",
     "category": "Fine Chemicals & Cosmetic Intermediates",
-    "structureImage": "/images/structures/structure_82.png"
+    "structureImage": "/images/structures/catalogue/structure-0077.png"
   },
   {
-    "sno": 83,
+    "sno": 78,
+    "codeNo": "SPSN-0078",
     "name": "Methyl 2-(4-(2-chloroethyl) phenyl)-2-methylpropanoate",
     "cas": "1181267-33-3",
     "hasCas": true,
     "intermediateOf": "Bilastine intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_83.png"
+    "structureImage": "/images/structures/catalogue/structure-0078.png"
   },
   {
-    "sno": 84,
+    "sno": 79,
+    "codeNo": "SPSN-0079",
     "name": "tert-Butyl 4-(1H-benzo[d] imidazol-2-yl) piperidine-1-carboxylate",
     "cas": "953071-73-3",
     "hasCas": true,
     "intermediateOf": "Bilastine intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_84.png"
+    "structureImage": "/images/structures/catalogue/structure-0079.png"
   },
   {
-    "sno": 85,
-    "name": "tert-Butyl 4-(1-(2-ethoxy ethyl) -1H-benzo[d] imidazol-2-yl) piperidine -1-carboxylate,",
+    "sno": 80,
+    "codeNo": "SPSN-0080",
+    "name": "tert-Butyl 4-(1-(2-ethoxy ethyl) -1H-benzo[d] imidazol-2-yl) piperidine -1-carboxylate",
     "cas": "1181267-36-6",
     "hasCas": true,
     "intermediateOf": "Bilastine intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_85.png"
+    "structureImage": "/images/structures/catalogue/structure-0080.png"
   },
   {
-    "sno": 86,
+    "sno": 81,
+    "codeNo": "SPSN-0081",
     "name": "1-(2-Ethoxyethyl)-2-(piperidin-4-yl)-1H-benzo[d]imidazole hydrochloride",
     "cas": "1841081-72-8",
     "hasCas": true,
     "intermediateOf": "Bilastine intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_86.png"
+    "structureImage": "/images/structures/catalogue/structure-0081.png"
   },
   {
-    "sno": 87,
+    "sno": 82,
+    "codeNo": "SPSN-0082",
     "name": "2-Ethylhexyl 4-nitrobenzoate",
     "cas": "16397-70-9",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_87.png"
+    "structureImage": "/images/structures/catalogue/structure-0082.png"
   },
   {
-    "sno": 88,
+    "sno": 83,
+    "codeNo": "SPSN-0083",
     "name": "2-Ethylhexyl 4-aminobenzoate",
     "cas": "26218-04-2",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_88.png"
+    "structureImage": "/images/structures/catalogue/structure-0083.png"
   },
   {
-    "sno": 89,
+    "sno": 84,
+    "codeNo": "SPSN-0084",
     "name": "Ethyl hexyl Triazone",
     "cas": "88122-99-0",
     "hasCas": true,
     "intermediateOf": "Used primarily in sunscreens and other cosmetic products",
     "category": "Fine Chemicals & Cosmetic Intermediates",
-    "structureImage": "/images/structures/structure_89.png"
+    "structureImage": "/images/structures/catalogue/structure-0084.png"
   },
   {
-    "sno": 90,
+    "sno": 85,
+    "codeNo": "SPSN-0085",
     "name": "Cis ( ) Hydroxy lactam",
     "cas": "42399-49-5",
     "hasCas": true,
     "intermediateOf": "Diltiazem intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_90.png"
+    "structureImage": "/images/structures/catalogue/structure-0085.png"
   },
   {
-    "sno": 91,
+    "sno": 86,
+    "codeNo": "SPSN-0086",
     "name": "(2S,3S)-5-(2-(Dimethyl amino)ethyl)-3-hydroxy-2-(4-methoxyphenyl)-2,3-dihydro benzo [b][ 1,4] thiazepin-4(5H)-one",
     "cas": "42399-40-6",
     "hasCas": true,
     "intermediateOf": "Diltiazem intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_91.png"
+    "structureImage": "/images/structures/catalogue/structure-0086.png"
   },
   {
-    "sno": 92,
+    "sno": 87,
+    "codeNo": "SPSN-0087",
     "name": "1H-pyrrole-2-carbonitrile",
     "cas": "4513-94-4",
     "hasCas": true,
     "intermediateOf": "Remdesivir",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_92.png"
+    "structureImage": "/images/structures/catalogue/structure-0087.png"
   },
   {
-    "sno": 94,
+    "sno": 88,
+    "codeNo": "88",
     "name": "Methyl b-L-Arabinopyranoside",
     "cas": "1825-00-9",
     "hasCas": true,
     "intermediateOf": "L-Ribose intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_94.png"
+    "structureImage": "/images/structures/catalogue/structure-0088.png"
   },
   {
-    "sno": 95,
+    "sno": 89,
+    "codeNo": "SPSN-0089",
     "name": "Methyl 3,4-O-(1-methylethylidene)-b-L-Arabinopyranoside",
     "cas": "6960-39-0",
     "hasCas": true,
     "intermediateOf": "L-Ribose intermediate",
     "category": "Active Pharmaceutical Intermediates",
-    "structureImage": "/images/structures/structure_95.png"
+    "structureImage": "/images/structures/catalogue/structure-0089.png"
   },
   {
-    "sno": 96,
+    "sno": 90,
+    "codeNo": "SPSN-0090",
     "name": "4-oxohept-5-enoic acid",
     "cas": "Available on Enquiry",
     "hasCas": false,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_96.png"
+    "structureImage": "/images/structures/catalogue/structure-0090.png"
   },
   {
-    "sno": 97,
+    "sno": 91,
+    "codeNo": "SPSN-0091",
     "name": "5-oxooct-6-enoic acid",
     "cas": "Available on Enquiry",
     "hasCas": false,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_97.png"
+    "structureImage": "/images/structures/catalogue/structure-0091.png"
   },
   {
-    "sno": 98,
+    "sno": 92,
+    "codeNo": "SPSN-0092",
     "name": "tert-butyl 4-oxohept-5-enoate",
     "cas": "Available on Enquiry",
     "hasCas": false,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_98.png"
+    "structureImage": "/images/structures/catalogue/structure-0092.png"
   },
   {
-    "sno": 99,
+    "sno": 93,
+    "codeNo": "SPSN-0093",
     "name": "4-oxo-6-phenylhept-5-enoic acid",
     "cas": "Available on Enquiry",
     "hasCas": false,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_99.png"
+    "structureImage": "/images/structures/catalogue/structure-0093.png"
   },
   {
-    "sno": 100,
+    "sno": 94,
+    "codeNo": "SPSN-0094",
     "name": "3-Mercaptopropanoic acid",
     "cas": "107-96-0",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_100.png"
+    "structureImage": "/images/structures/catalogue/structure-0094.png"
   },
   {
-    "sno": 101,
+    "sno": 95,
+    "codeNo": "SPSN-0095",
     "name": "methyl 4-acetoxy-6,7-dimethoxy-1-(4-(trifluoromethyl) phenyl)-2-naphthoate",
     "cas": "Available on Enquiry",
     "hasCas": false,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_101.png"
+    "structureImage": "/images/structures/catalogue/structure-0095.png"
   },
   {
-    "sno": 102,
+    "sno": 96,
+    "codeNo": "SPSN-0096",
     "name": "2,3-dimethoxy-7,7-dimethyl-9-(trifluoromethyl)-7H-benzo[c]fluoren-5-ol",
     "cas": "1021540-53-3",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_102.png"
+    "structureImage": "/images/structures/catalogue/structure-0096.png"
   },
   {
-    "sno": 103,
+    "sno": 97,
+    "codeNo": "SPSN-0097",
     "name": "2,8-dimethylnonane-4,6-dione",
     "cas": "7307-08-6",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_103.png"
+    "structureImage": "/images/structures/catalogue/structure-0097.png"
   },
   {
-    "sno": 104,
+    "sno": 98,
+    "codeNo": "SPSN-0098",
     "name": "5,7-dichlorothieno[3,2-b] pyridine",
     "cas": "74695-44-6",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_104.png"
+    "structureImage": "/images/structures/catalogue/structure-0098.png"
   },
   {
-    "sno": 105,
+    "sno": 99,
+    "codeNo": "SPSN-0099",
     "name": "Benzofuran-6-ol",
     "cas": "13196-11-7",
     "hasCas": true,
-    "intermediateOf": "Speciality Synthesis",
+    "intermediateOf": "Not specified",
     "category": "Speciality Molecules & API Intermediates",
-    "structureImage": "/images/structures/structure_105.png"
+    "structureImage": "/images/structures/catalogue/structure-0099.png"
+  },
+  {
+    "sno": 100,
+    "codeNo": "SPSN-0100",
+    "name": "tert-Butyl (6-iodohexyl) carbamate",
+    "cas": "172846-36-5",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0100.png"
+  },
+  {
+    "sno": 101,
+    "codeNo": "SPSN-0101",
+    "name": "1-Azido-6-iodohexane",
+    "cas": "172846-36-5",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0101.png"
+  },
+  {
+    "sno": 102,
+    "codeNo": "SPSN-0102",
+    "name": "2,2,2-Trifluoro-N-(6-iodohexyl) acetamide",
+    "cas": "51224-10-3",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0102.png"
+  },
+  {
+    "sno": 103,
+    "codeNo": "SPSN-0103",
+    "name": "6-((tert-Butoxy carbonyl) amino) hexyl 4-methyl benzenesulfonate",
+    "cas": "86536-92-7",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0103.png"
+  },
+  {
+    "sno": 104,
+    "codeNo": "SPSN-0104",
+    "name": "6-(2-(4-iodophenoxy) acetamido) hexanoic acid",
+    "cas": "Available on Enquiry",
+    "hasCas": false,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0104.png"
+  },
+  {
+    "sno": 105,
+    "codeNo": "SPSN-0105",
+    "name": "tert-Butyl 6-(2-(4-ethynyl phenoxy) acetamido) hexanoate",
+    "cas": "Available on Enquiry",
+    "hasCas": false,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0105.png"
+  },
+  {
+    "sno": 106,
+    "codeNo": "SPSN-0106",
+    "name": "Diethyl 9-(2- (dimethyl amino) ethyl) heptadecanedioate",
+    "cas": "Available on Enquiry",
+    "hasCas": false,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0106.png"
+  },
+  {
+    "sno": 107,
+    "codeNo": "107",
+    "name": "4-Bromo-2-hexylbenzoic acid",
+    "cas": "Available on Enquiry",
+    "hasCas": false,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0107.png"
+  },
+  {
+    "sno": 108,
+    "codeNo": "SPSN-0108",
+    "name": "(4-bromo-2-hexyl phenyl) methanol",
+    "cas": "Available on Enquiry",
+    "hasCas": false,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0108.png"
+  },
+  {
+    "sno": 109,
+    "codeNo": "SPSN-0109",
+    "name": "1-(Bromomethyl)-3-iodobenzene",
+    "cas": "49617-83-6",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0109.png"
+  },
+  {
+    "sno": 110,
+    "codeNo": "SPSN-0110",
+    "name": "3-(3-iodophenyl)-2-methylpropanoic acid",
+    "cas": "Available on Enquiry",
+    "hasCas": false,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0110.png"
+  },
+  {
+    "sno": 111,
+    "codeNo": "SPSN-0111",
+    "name": "Methyl 3-(3-iodophenyl)-2-methylpropanoate",
+    "cas": "474010-16-7",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0111.png"
+  },
+  {
+    "sno": 112,
+    "codeNo": "SPSN-0112",
+    "name": "Methyl 2-methyl-3-(3-(4,4,5,5-tetramethyl-1,3,2-dioxaborolan-2-yl) phenyl) propanoate",
+    "cas": "Available on Enquiry",
+    "hasCas": false,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0112.png"
+  },
+  {
+    "sno": 113,
+    "codeNo": "SPSN-0113",
+    "name": "4-Benzyl-2-chlorobenzonitrile",
+    "cas": "1237127-93-3",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0113.png"
+  },
+  {
+    "sno": 114,
+    "codeNo": "SPSN-0114",
+    "name": "1-Bromo-3-(bromomethyl)benzene",
+    "cas": "823-78-9",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0114.png"
+  },
+  {
+    "sno": 115,
+    "codeNo": "SPSN-0115",
+    "name": "Methyl 3-(3-bromophenyl)-2-methylpropanoate",
+    "cas": "1375065-85-2",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0115.png"
+  },
+  {
+    "sno": 116,
+    "codeNo": "SPSN-0116",
+    "name": "1-Chloro-2-(2-(2-(2-chloroethoxy) ethoxy) ethoxy) ethane",
+    "cas": "638-56-2",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0116.png"
+  },
+  {
+    "sno": 117,
+    "codeNo": "SPSN-0117",
+    "name": "Ethyl 2-(1-formyl cyclohexyl) acetate",
+    "cas": "460711-33-5",
+    "hasCas": true,
+    "intermediateOf": "Gabapentin intermediate",
+    "category": "Active Pharmaceutical Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0117.png"
+  },
+  {
+    "sno": 118,
+    "codeNo": "SPSN-0118",
+    "name": "Benzyl 5-oxopentanoate",
+    "cas": "97547-93-8",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0118.png"
+  },
+  {
+    "sno": 119,
+    "codeNo": "SPSN-0119",
+    "name": "3-Bromo-2-fluoroaniline",
+    "cas": "58534-95-5",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0119.png"
+  },
+  {
+    "sno": 120,
+    "codeNo": "SPSN-0120",
+    "name": "4-Bromo-2,3-difluorobenzaldehyde",
+    "cas": "644985-24-0",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0120.png"
+  },
+  {
+    "sno": 121,
+    "codeNo": "SPSN-0121",
+    "name": "6-Bromo-7-fluoro-1H-indazole",
+    "cas": "105391-70-6",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0121.png"
+  },
+  {
+    "sno": 122,
+    "codeNo": "SPSN-0122",
+    "name": "6-bromo-7-fluoro-3-iodo-1H-indazole",
+    "cas": "2432848-78-5",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0122.png"
+  },
+  {
+    "sno": 123,
+    "codeNo": "SPSN-0123",
+    "name": "6-Bromo-7-fluoro-3-iodo-1-methyl-1H-indazole",
+    "cas": "2432848-78-5",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0123.png"
+  },
+  {
+    "sno": 124,
+    "codeNo": "SPSN-0124",
+    "name": "2-Amino-4-bromo-3-fluorobenzoic acid",
+    "cas": "1416013-62-1",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0124.png"
+  },
+  {
+    "sno": 125,
+    "codeNo": "SPSN-0125",
+    "name": "2-Amino-4-bromo-3-fluoro-5-iodobenzoic acid",
+    "cas": "2241720-33-0",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0125.png"
+  },
+  {
+    "sno": 126,
+    "codeNo": "SPSN-0126",
+    "name": "7-bromo-2,4-dichloro-8-fluoro-6-iodoquinazoline",
+    "cas": "2241720-34-1",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0126.png"
+  },
+  {
+    "sno": 127,
+    "codeNo": "SPSN-0127",
+    "name": "6-bromo-3-chloro-2-fluoropyridine",
+    "cas": "1211578-30-1",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0127.png"
+  },
+  {
+    "sno": 128,
+    "codeNo": "SPSN-0128",
+    "name": "(3-bromo-5-fluorophenyl) methanol",
+    "cas": "1211578-30-1",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0128.png"
+  },
+  {
+    "sno": 129,
+    "codeNo": "SPSN-0129",
+    "name": "5-bromo-6-(diethoxy methyl) pyrimidin-4(3H)-one",
+    "cas": "Available on Enquiry",
+    "hasCas": false,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0129.png"
+  },
+  {
+    "sno": 130,
+    "codeNo": "SPSN-0130",
+    "name": "1-(1,1-difluoropropan-2-yl)-1H-pyrazolo[4,3-d] pyrimidin-7(6H)-one",
+    "cas": "Available on Enquiry",
+    "hasCas": false,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0130.png"
+  },
+  {
+    "sno": 131,
+    "codeNo": "SPSN-0131",
+    "name": "2,5-Dibromopyrazine",
+    "cas": "23229-26-7",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0131.png"
+  },
+  {
+    "sno": 132,
+    "codeNo": "SPSN-0132",
+    "name": "3-Bromo-2-fluorobenzonitrile",
+    "cas": "840481-82-5",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0132.png"
+  },
+  {
+    "sno": 133,
+    "codeNo": "SPSN-0133",
+    "name": "Methyl 5-bromo-2-(methyl Thio) pyrimidine-4-carboxylate",
+    "cas": "50593-91-4",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0133.png"
+  },
+  {
+    "sno": 134,
+    "codeNo": "SPSN-0134",
+    "name": "2-Bromo-5-isopropoxypyrazine",
+    "cas": "959238-74-5",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0134.png"
+  },
+  {
+    "sno": 135,
+    "codeNo": "SPSN-0135",
+    "name": "5-Bromopyrazin-2-ol",
+    "cas": "374063-92-0",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0135.png"
+  },
+  {
+    "sno": 136,
+    "codeNo": "SPSN-0136",
+    "name": "(S)-ethyl 2,3-dihydroxypropanoate",
+    "cas": "98921-19-8",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0136.png"
+  },
+  {
+    "sno": 137,
+    "codeNo": "SPSN-0137",
+    "name": "(2,4,6-trifluorophenyl) methanamine",
+    "cas": "214759-21-4",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0137.png"
+  },
+  {
+    "sno": 138,
+    "codeNo": "SPSN-0138",
+    "name": "(2-fluoro-5-(trifluoromethyl) phenyl) methanol",
+    "cas": "207974-09-2",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0138.png"
+  },
+  {
+    "sno": 139,
+    "codeNo": "SPSN-0139",
+    "name": "2-(2-fluoro-5-(trifluoromethyl) phenyl) acetonitrile",
+    "cas": "220227-59-8",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0139.png"
+  },
+  {
+    "sno": 140,
+    "codeNo": "SPSN-0140",
+    "name": "2-(2-fluoro-5-(trifluoromethyl) phenyl) acetic acid",
+    "cas": "220227-66-7",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0140.png"
+  },
+  {
+    "sno": 141,
+    "codeNo": "SPSN-0141",
+    "name": "1,5-Difluoro-2-methyl-4-nitrobenzene",
+    "cas": "179011-38-2",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0141.png"
+  },
+  {
+    "sno": 142,
+    "codeNo": "SPSN-0142",
+    "name": "2,4-Difluoro-5-methylaniline",
+    "cas": "1378579-56-6",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0142.png"
+  },
+  {
+    "sno": 143,
+    "codeNo": "SPSN-0143",
+    "name": "2-Bromo-4,6-difluoro-3-methylaniline",
+    "cas": "3012640-04-6",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0143.png"
+  },
+  {
+    "sno": 144,
+    "codeNo": "SPSN-0144",
+    "name": "3-Bromo-1,5-difluoro-2-iodo-4-methylbenzene",
+    "cas": "2921744-84-3",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0144.png"
+  },
+  {
+    "sno": 145,
+    "codeNo": "SPSN-0145",
+    "name": "3-Bromo-5-methoxybenzaldehyde",
+    "cas": "262450-65-7",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0145.png"
+  },
+  {
+    "sno": 146,
+    "codeNo": "SPSN-0146",
+    "name": "4-Bromo-3-methoxybenzonitrile",
+    "cas": "120315-65-3",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0146.png"
+  },
+  {
+    "sno": 147,
+    "codeNo": "SPSN-0147",
+    "name": "2-Bromo-6-(bromomethyl)pyridine",
+    "cas": "83004-10-8",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0147.png"
+  },
+  {
+    "sno": 148,
+    "codeNo": "SPSN-0148",
+    "name": "(6-Bromopyridin-2-yl) methanamine",
+    "cas": "188637-63-0",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0148.png"
+  },
+  {
+    "sno": 149,
+    "codeNo": "SPSN-0149",
+    "name": "5-Bromoimidazo[1,5-a] pyridine",
+    "cas": "885275-77-4",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0149.png"
+  },
+  {
+    "sno": 150,
+    "codeNo": "SPSN-0150",
+    "name": "6-Bromo-1H-indazole",
+    "cas": "79762-54-2",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0150.png"
+  },
+  {
+    "sno": 151,
+    "codeNo": "SPSN-0151",
+    "name": "6-Bromo-3-iodo-1H-indazole",
+    "cas": "885521-88-0",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0151.png"
+  },
+  {
+    "sno": 152,
+    "codeNo": "SPSN-0152",
+    "name": "6-Bromo-3-iodo-1-methyl-1H-indazole",
+    "cas": "1260741-78-3",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0152.png"
+  },
+  {
+    "sno": 153,
+    "codeNo": "SPSN-0153",
+    "name": "Methyl 4-bromo-2-ethylbenzoate",
+    "cas": "194487-79-1",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0153.png"
+  },
+  {
+    "sno": 154,
+    "codeNo": "SPSN-0154",
+    "name": "Methyl 4-bromo-2-(1-bromoethyl) benzoate",
+    "cas": "2121476-33-1",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0154.png"
+  },
+  {
+    "sno": 155,
+    "codeNo": "SPSN-0155",
+    "name": "5-Bromo-2-(2,4-dimethoxybenzyl)-3-methylisoindolin-1-one",
+    "cas": "2097015-98-8",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0155.png"
+  },
+  {
+    "sno": 156,
+    "codeNo": "SPSN-0156",
+    "name": "(4-chloro-2,6-difluorophenyl) methanamine",
+    "cas": "518357-43-2",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0156.png"
+  },
+  {
+    "sno": 157,
+    "codeNo": "SPSN-0157",
+    "name": "Methyl 2-chloro-3-methylisonicotinate",
+    "cas": "787596-41-2",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0157.png"
+  },
+  {
+    "sno": 158,
+    "codeNo": "SPSN-0158",
+    "name": "Methyl 2-(chloromethyl)nicotinate",
+    "cas": "177785-14-7",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0158.png"
+  },
+  {
+    "sno": 159,
+    "codeNo": "SPSN-0159",
+    "name": "Methyl 6-chloro-2-(chloromethyl)nicotinate",
+    "cas": "1093879-99-2",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0159.png"
+  },
+  {
+    "sno": 160,
+    "codeNo": "SPSN-0160",
+    "name": "Trimethyl Sulfoxonium iodide",
+    "cas": "1774-47-6",
+    "hasCas": true,
+    "intermediateOf": "Not specified",
+    "category": "Speciality Molecules & API Intermediates",
+    "structureImage": "/images/structures/catalogue/structure-0160.png"
   }
 ]

@@ -21,7 +21,7 @@ export const servicesData: ServiceItem[] = [
       'Organometallic Chemistry'
     ],
     highlight: 'Quality by Design (QbD) & Green Chemistry Methodologies',
-    image: '/images/service-small-molecules.jpg'
+    image: '/images/supplied/synthesis-apparatus.jpg'
   },
   {
     id: 'api-intermediates',
@@ -40,7 +40,7 @@ export const servicesData: ServiceItem[] = [
       'Commercial Manufacturing'
     ],
     highlight: 'End-to-End Product Lifecycle Support',
-    image: '/images/products-hero.jpg'
+    image: '/images/supplied/molecular-research.jpg'
   },
   {
     id: 'rsms',
@@ -60,7 +60,7 @@ export const servicesData: ServiceItem[] = [
       'Product Lifecycle Management'
     ],
     highlight: 'ICH & Regulatory Strategy Alignment',
-    image: '/images/service-rsm.jpg'
+    image: '/images/supplied/chemical-intermediates.jpg'
   },
   {
     id: 'process-development',
@@ -82,7 +82,7 @@ export const servicesData: ServiceItem[] = [
       'Demonstration Batches & Scale Validation'
     ],
     highlight: 'Rigorous DoE & Thermal Process Safety Protocols',
-    image: '/images/service-process-dev.jpg'
+    image: '/images/supplied/process-development.jpg'
   },
   {
     id: 'fte-based',
@@ -103,7 +103,7 @@ export const servicesData: ServiceItem[] = [
       'Transparent Weekly Reporting & Scientific Continuity'
     ],
     highlight: 'Agile Resource Allocation & Maximum Scientific Continuity',
-    image: '/images/hero-lab-alt.jpg'
+    image: '/images/supplied/research-laboratory.jpg'
   },
   {
     id: 'cdmo',
@@ -124,7 +124,7 @@ export const servicesData: ServiceItem[] = [
       'High Pressure Reactions'
     ],
     highlight: 'Cryogenic, High Pressure & High Temperature Capabilities',
-    image: '/images/service-cdmo.jpg'
+    image: '/images/supplied/laboratory-team.jpg'
   },
   {
     id: 'impurities',
@@ -144,6 +144,6 @@ export const servicesData: ServiceItem[] = [
       'Regulatory Documentation'
     ],
     highlight: 'Genotoxic & Degradation Profiling Under Global Standards',
-    image: '/images/service-impurities.jpg'
+    image: '/images/supplied/sample-analysis.jpg'
   }
 ];

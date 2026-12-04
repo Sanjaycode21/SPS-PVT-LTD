@@ -127,9 +127,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   }}
                 >
                   <img
-                    src="/images/hero-lab.jpg"
-                    alt="Advancing chemistry at SPS - Authentic synthesis laboratory equipment and chemical glassware"
-                    className="w-full h-full object-cover object-[66%_30%] select-none transition-transform duration-700 hover:scale-[1.02]"
+                    src="/images/supplied/research-laboratory.jpg"
+                    alt="Scientists working with laboratory equipment and chemical glassware"
+                    className="w-full h-full object-cover object-[60%_center] select-none transition-transform duration-700 hover:scale-[1.02]"
                   />
                 </div>
 
@@ -145,28 +145,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           - Spacious, editorial presentation with natural vertical flow
           - Authentic pharmaceutical research photograph placed asymmetrically
           ======================================================== */}
-      <section id="who-we-are" className="py-20 lg:py-32 px-4 sm:px-8 lg:px-12 bg-white border-b border-[#123F32]/10 overflow-hidden">
+      <section id="who-we-are" className="py-16 lg:py-24 px-4 sm:px-8 lg:px-12 bg-white border-b border-[#123F32]/10 overflow-hidden">
         <div className="max-w-[1440px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-24 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
             
-            {/* Text Content: Generous width, prominent headline, well-spaced copy (7 cols) */}
-            <div className="lg:col-span-7 space-y-6 sm:space-y-8">
-              <div className="inline-flex items-center space-x-3">
-                <span className="w-8 h-[2px] bg-[#CF9D42]" aria-hidden="true" />
-                <span className="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase text-[#CF9D42]">
-                  WHO WE ARE
-                </span>
+            {/* Company introduction and key facts */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="space-y-5 pb-1">
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#123F32] tracking-tight leading-[1.1]">
+                  Who We Are
+                </h2>
+                <div className="h-1 w-16 bg-[#CF9D42]" aria-hidden="true" />
               </div>
-
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#123F32] tracking-tight leading-[1.15]">
-                Paving the way to affordable healthcare through scientific precision.
-              </h2>
 
               <p className="text-base sm:text-lg text-[#26332E]/90 leading-relaxed font-normal">
                 {companyData.shortDescription}
               </p>
 
-              <p className="text-sm sm:text-base text-[#26332E]/75 leading-relaxed font-normal">
+              <p className="text-base text-[#26332E]/75 leading-relaxed font-normal">
                 {companyData.detailedDescription}
               </p>
 
@@ -187,24 +183,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            {/* Asymmetrical Photographic Composition (5 cols) */}
-            <div className="lg:col-span-5 relative mt-6 lg:mt-0">
-              {/* Offset architectural backing accent in warm tone */}
-              <div 
-                className="absolute -bottom-5 -right-5 sm:-bottom-8 sm:-right-8 w-full h-full bg-[#F4F6F0] border border-[#123F32]/10 pointer-events-none -z-10 hidden sm:block"
-                aria-hidden="true" 
-              />
-              
+            {/* Laboratory image balanced with the company introduction */}
+            <div className="lg:col-span-6">
               {/* Sharp rectangular photo frame */}
               <div className="relative border border-[#123F32]/15 shadow-[0_16px_45px_rgba(18,63,50,0.08)] bg-[#F7F8F4] overflow-hidden">
                 <img
-                  src="/images/service-rsm.jpg"
-                  alt="Pharmaceutical research and process development at Shital Prathiksha Sciences"
-                  className="w-full h-[380px] sm:h-[460px] lg:h-[520px] object-cover object-center select-none"
+                  src="/images/supplied/laboratory-team.jpg"
+                  alt="Research team working at laboratory benches"
+                  width={555}
+                  height={271}
+                  loading="lazy"
+                  className="w-full aspect-[555/271] object-cover object-center select-none"
                 />
                 
                 {/* Editorial Caption Bar */}
-                <div className="bg-[#123F32] text-white px-5 sm:px-6 py-3.5 flex items-center justify-between text-xs tracking-wider uppercase font-semibold">
+                <div className="bg-[#123F32] text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm font-semibold">
                   <span className="text-white/85">Process Chemistry &amp; Scale-Up</span>
                   <span className="text-[#CF9D42] font-mono">IDA Cherlapally</span>
                 </div>
@@ -239,7 +232,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10 xl:gap-12">
             
             {/* BOX 1: OUR VISION (Deep Forest Green, White Typography, Gold Accents) */}
-            <div className="bg-[#123F32] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between border border-[#123F32] shadow-[0_16px_40px_rgba(18,63,50,0.12)] relative overflow-hidden">
+            <div className="bg-[#123F32] text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between border border-[#123F32] shadow-[0_16px_40px_rgba(18,63,50,0.12)] relative overflow-hidden">
               {/* Subtle architectural background corner line */}
               <div 
                 className="absolute top-0 right-0 w-32 h-32 border-t-2 border-r-2 border-[#CF9D42]/20 pointer-events-none" 
@@ -249,14 +242,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <div>
                 <div className="flex items-center space-x-3 mb-6">
                   <span className="w-6 h-[2px] bg-[#CF9D42]" aria-hidden="true" />
-                  <span className="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase text-[#CF9D42]">
-                    OUR VISION
-                  </span>
+                  <h3 className="text-sm font-bold tracking-[0.2em] uppercase text-[#CF9D42]">
+                    Our Vision
+                  </h3>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-snug mb-8">
-                  Paving the Way to Global Health &amp; Discovery
-                </h3>
+
 
                 <blockquote className="border-l-2 border-[#CF9D42] pl-6 sm:pl-8 my-6">
                   <p className="text-white/90 text-base sm:text-lg lg:text-xl leading-relaxed font-light italic">
@@ -265,14 +256,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </blockquote>
               </div>
 
-              <div className="pt-8 sm:pt-12 mt-8 border-t border-white/15 flex items-center justify-between text-xs tracking-widest uppercase text-white/50">
+              <div className="pt-6 mt-6 border-t border-white/15 flex flex-wrap gap-x-4 gap-y-2 items-center justify-between text-xs tracking-widest uppercase text-white/50">
                 <span>Global Healthcare Horizon</span>
                 <span className="text-[#CF9D42] font-semibold">Shital Prathiksha Sciences</span>
               </div>
             </div>
 
             {/* BOX 2: OUR MISSION (Warm Pale-Sage / Off-White, Forest Green Typography) */}
-            <div className="bg-[#F2F5ED] text-[#123F32] p-8 sm:p-12 lg:p-16 flex flex-col justify-between border border-[#123F32]/20 shadow-[0_16px_40px_rgba(18,63,50,0.06)] relative overflow-hidden">
+            <div className="bg-[#F2F5ED] text-[#123F32] p-8 sm:p-10 lg:p-12 flex flex-col justify-between border border-[#123F32]/20 shadow-[0_16px_40px_rgba(18,63,50,0.06)] relative overflow-hidden">
               {/* Subtle architectural accent */}
               <div 
                 className="absolute bottom-0 right-0 w-32 h-32 border-b-2 border-r-2 border-[#123F32]/10 pointer-events-none" 
@@ -282,14 +273,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <div>
                 <div className="flex items-center space-x-3 mb-6">
                   <span className="w-6 h-[2px] bg-[#123F32]" aria-hidden="true" />
-                  <span className="text-xs sm:text-sm font-bold tracking-[0.25em] uppercase text-[#123F32]/70">
-                    OUR MISSION
-                  </span>
+                  <h3 className="text-sm font-bold tracking-[0.2em] uppercase text-[#123F32]/70">
+                    Our Mission
+                  </h3>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#123F32] tracking-tight leading-snug mb-8">
-                  Safe, Affordable &amp; Accessible Therapeutics
-                </h3>
+
 
                 {/* Distinct inset panel for mission copy creating subtle internal asymmetry */}
                 <div className="bg-white p-6 sm:p-8 border-t-2 border-[#123F32] shadow-[0_4px_20px_rgba(18,63,50,0.04)] my-6">
@@ -299,7 +288,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </div>
               </div>
 
-              <div className="pt-8 sm:pt-12 mt-8 border-t border-[#123F32]/15 flex items-center justify-between text-xs tracking-widest uppercase text-[#26332E]/60">
+              <div className="pt-6 mt-6 border-t border-[#123F32]/15 flex flex-wrap gap-x-4 gap-y-2 items-center justify-between text-xs tracking-widest uppercase text-[#26332E]/60">
                 <span>Operational Mandate</span>
                 <span className="text-[#123F32] font-semibold">Scientific Quality</span>
               </div>

@@ -15,11 +15,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           
           {/* Brand & Identity Column (5 cols) */}
           <div className="md:col-span-5 space-y-6">
-            <div className="bg-white p-3 sm:p-4 inline-block">
+            <div className="bg-[#F7F7F7] p-3 sm:p-4 inline-block max-w-full">
               <img
-                src="/images/sps-logo.png"
+                src="/images/supplied/sps-footer-logo.jpg"
                 alt="SHITAL PRATHIKSHA SCIENCES PVT. LTD. - Developing Nature's Potential through Research and Development"
-                className="h-20 sm:h-24 lg:h-28 w-auto object-contain"
+                width={799}
+                height={312}
+                className="w-full max-w-[320px] h-auto object-contain"
               />
             </div>
             

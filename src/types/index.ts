@@ -2,6 +2,7 @@ export type PageId = 'home' | 'products' | 'services' | 'contact';
 
 export interface ProductItem {
   sno: number | string;
+  codeNo: string;
   name: string;
   cas: string;
   hasCas: boolean;

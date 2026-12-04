@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { PageId } from '../../types';
 import { MolecularDivider } from './MolecularDivider';
 
@@ -9,6 +9,23 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+
+    const updateHeight = () => {
+      document.documentElement.style.setProperty('--site-header-height', `${header.getBoundingClientRect().height}px`);
+    };
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty('--site-header-height');
+    };
+  }, []);
 
   const navItems: { id: PageId; label: string }[] = [
     { id: 'home', label: 'Home' },
@@ -17,7 +34,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F7F8F4] transition-colors w-full">
+    <header ref={headerRef} className="sticky top-0 z-50 bg-[#F7F8F4] transition-colors w-full">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 w-full">
         <div className="flex items-center justify-between pt-2 sm:pt-2.5 pb-1 sm:pb-1.5">
           {/* Logo with preserved original proportions and tagline, smoothly blended into bg */}
@@ -27,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             aria-label="SHITAL PRATHIKSHA SCIENCES PVT. LTD. - Home"
           >
             <img
-              src="/images/sps-logo.png"
+              src="/images/supplied/sps-logo.jpg"
               alt="SHITAL PRATHIKSHA SCIENCES PVT. LTD. Logo - Developing Nature's Potential through Research and Development"
               className="h-[84px] sm:h-[96px] xl:h-[116px] w-auto max-w-none object-contain transition-transform duration-300 group-hover:opacity-95 block shrink-0"
             />

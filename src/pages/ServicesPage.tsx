@@ -117,7 +117,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               <div className="lg:col-span-5 relative">
                 <div className="relative border-2 border-[#123F32] p-2 bg-white">
                   <img
-                    src="/images/service-small-molecules.jpg"
+                    src="/images/supplied/synthesis-apparatus.jpg"
                     alt="Small molecule chemical synthesis apparatus"
                     className="w-full h-[380px] object-cover filter contrast-105"
                   />
@@ -190,9 +190,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               <div className="lg:col-span-5 relative order-2 lg:order-1">
                 <div className="border border-white/20 p-2">
                   <img
-                    src="/images/service-rsm.jpg"
-                    alt="Regulatory Starting Materials crystalline structure"
-                    className="w-full h-[360px] object-cover"
+                    src="/images/supplied/chemical-intermediates.jpg"
+                    alt="Chemical intermediates in laboratory flasks"
+                    className="w-full aspect-[4/3] object-cover"
                   />
                   <div className="p-4 bg-[#123F32] text-xs text-white/80">
                     <strong className="text-[#C5A65A] block uppercase tracking-wider text-[10px] mb-1">
@@ -265,6 +265,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               </div>
 
               <div className="lg:col-span-6 space-y-6">
+                <img
+                  src={servicesData[3].image}
+                  alt="Gloved researcher transferring a solution between laboratory glassware"
+                  width={676}
+                  height={453}
+                  loading="lazy"
+                  className="w-full aspect-[676/453] object-cover border border-[#123F32]/15"
+                />
                 <div className="bg-[#F7F8F4] p-8 border-t-4 border-[#123F32] space-y-4">
                   <h3 className="text-sm font-bold uppercase tracking-widest text-[#123F32]">
                     Process Safety & Optimization Protocols
@@ -331,6 +339,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               </div>
 
               <div className="lg:col-span-5 p-8 bg-white border-l-4 border-[#C5A65A] shadow-[0_8px_24px_rgba(0,0,0,0.03)] space-y-4">
+                <img
+                  src={servicesData[4].image}
+                  alt="Scientists conducting experiments in a research laboratory"
+                  width={1600}
+                  height={1066}
+                  loading="lazy"
+                  className="w-full aspect-[1600/1066] object-cover"
+                />
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#C5A65A]">
                   FTE COLLABORATION MODEL
                 </span>
@@ -373,6 +389,14 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
             </div>
 
             {/* Challenging Reaction Envelopes Banner */}
+            <img
+              src={servicesData[5].image}
+              alt="Laboratory team working across synthesis and development benches"
+              width={555}
+              height={271}
+              loading="lazy"
+              className="w-full max-w-3xl mx-auto aspect-[555/271] object-cover border border-white/20"
+            />
             <div className="bg-[#164431] border border-[#C5A65A]/30 p-8 space-y-6">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#C5A65A]">
@@ -448,9 +472,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onNavigate }) => {
               <div className="lg:col-span-5">
                 <div className="border border-[#123F32]/20 p-2 bg-[#F7F8F4]">
                   <img
-                    src="/images/service-impurities.jpg"
-                    alt="Precision impurity characterization and chromatography instrumentation"
-                    className="w-full h-[360px] object-cover"
+                    src="/images/supplied/sample-analysis.jpg"
+                    alt="Gloved researcher holding a sample flask for laboratory analysis"
+                    className="w-full aspect-[4/3] object-cover"
                   />
                   <div className="p-4 bg-white text-xs text-[#26332E]/80 border-t border-[#123F32]/10">
                     <strong className="text-[#123F32] block font-bold mb-1">Genotoxic & Degradation Profiling</strong>

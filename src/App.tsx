@@ -33,12 +33,12 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F7F8F4] text-[#26332E] w-full max-w-full overflow-x-hidden">
+    <div className="flex flex-col min-h-screen bg-[#F7F8F4] text-[#26332E] w-full max-w-full overflow-x-clip">
       {/* Global Header with integrated compact molecular divider */}
       <Header currentPage={currentPage} onNavigate={navigateTo} />
 
       {/* Main Page Content */}
-      <main className="flex-grow w-full max-w-full overflow-x-hidden">
+      <main className="flex-grow w-full max-w-full overflow-x-clip">
         {currentPage === 'home' && <HomePage onNavigate={navigateTo} />}
         {currentPage === 'products' && <ProductsPage />}
         {currentPage === 'services' && <ServicesPage onNavigate={navigateTo} />}
