@@ -4,6 +4,7 @@ export const companyData = {
   name: "SHITAL PRATHIKSHA SCIENCES PVT. LTD.",
   tagline: "Developing Nature's Potential through Research and Development",
   inception: "2026",
+  mapsUrl: "https://maps.app.goo.gl/zrmUG26imWLt46bLA?g_st=aw",
   shortDescription: "SHITAL PRATHIKSHA SCIENCES PVT LTD brings together advanced research and global experience with the vision of paving the way to affordable healthcare to millions around the world. Our comprehensive range of services covers everything from API Intermediates, CRAMS, Fine Chemicals and Impurities.",
   detailedDescription: "Since our inception in 2026, we have worked to achieve the perfect synthesis of Process Research and Development, Facilitating Manufacture, and the Trading and Supply of Intermediates. Today, our team of industry-leading researchers work in partnership with renowned drug manufacturers around the world to develop the pharmaceutical base for a healthier future.",
   

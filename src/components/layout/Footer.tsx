@@ -73,6 +73,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   Contact &amp; Facilities
                 </button>
               </li>
+              <li>
+                <a href={companyData.mapsUrl} target="_blank" rel="noopener noreferrer" className="text-white/80 hover:text-[#C5A65A] transition-colors focus-visible:underline">
+                  Find us on Google Maps
+                </a>
+              </li>
             </ul>
           </div>
 

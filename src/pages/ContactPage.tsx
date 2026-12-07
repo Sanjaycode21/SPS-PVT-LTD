@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { companyData } from '../data/companyData';
+import { MapPin } from 'lucide-react';
 
 export const ContactPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -159,6 +160,19 @@ export const ContactPage: React.FC = () => {
                   </div>
                 </div>
               </div>
+
+              <a
+                href={companyData.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 p-6 bg-white border border-[#123F32]/20 text-[#123F32] hover:bg-[#EAECE4] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#123F32]"
+              >
+                <MapPin className="h-6 w-6 shrink-0" aria-hidden="true" />
+                <span>
+                  <span className="block text-base font-bold">Find us on Google Maps</span>
+                  <span className="block text-sm text-[#26332E]/70 mt-1">View our location and get directions</span>
+                </span>
+              </a>
 
               {/* Research Protocol Note */}
               <div className="p-6 bg-[#123F32] text-white space-y-2">

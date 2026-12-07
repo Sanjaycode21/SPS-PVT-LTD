@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { Search } from 'lucide-react';
 import productsData from '../data/products.json';
 import { ProductItem } from '../types';
+import { searchProducts } from '../utils/productSearch';
 
 export const ProductsPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -41,26 +42,10 @@ export const ProductsPage: React.FC = () => {
     'Speciality Molecules & API Intermediates'
   ];
 
-  // Filtered products list based on search and category
-  const filteredProducts = useMemo(() => {
-    return (productsData as ProductItem[]).filter((p) => {
-      const matchesCategory =
-        selectedCategory === 'All' || p.category === selectedCategory;
-      
-      const query = searchQuery.toLowerCase().trim();
-      if (!query) return matchesCategory;
-
-      const matchesSearch =
-        p.name.toLowerCase().includes(query) ||
-        p.cas.toLowerCase().includes(query) ||
-        p.intermediateOf.toLowerCase().includes(query) ||
-        p.category.toLowerCase().includes(query) ||
-        String(p.sno).includes(query) ||
-        p.codeNo.toLowerCase().includes(query);
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [searchQuery, selectedCategory]);
+  const filteredProducts = useMemo(
+    () => searchProducts(productsData as ProductItem[], searchQuery, selectedCategory),
+    [searchQuery, selectedCategory],
+  );
 
   const handleEnquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,6 +112,7 @@ export const ProductsPage: React.FC = () => {
               <input
                 type="search"
                 aria-label="Search products by code, name, CAS number, category, or application"
+                aria-describedby="product-search-help"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by code, name, CAS number or application..."
@@ -148,6 +134,10 @@ export const ProductsPage: React.FC = () => {
             </div>
 
           </div>
+
+          <p id="product-search-help" className="text-sm text-[#26332E]/65">
+            Search by product or application. Close spellings are included, with the closest matches first.
+          </p>
 
           {/* Category Filter Pills (Sharp Rectangles) */}
           <div className="flex flex-wrap items-center gap-2 pt-2">
