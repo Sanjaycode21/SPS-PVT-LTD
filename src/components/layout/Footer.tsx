@@ -115,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 Tel: <a href="tel:+918691921888" className="hover:text-[#C5A65A] transition-colors">+91 8691921888</a>
               </p>
               <p className="text-white/60">
-                Email: <a href="mailto:info@shitalprathiksha.com" className="hover:text-[#C5A65A] transition-colors">info@shitalprathiksha.com</a>
+                Email: <a href="mailto:info@shitalprathikshasciences.in" className="hover:text-[#C5A65A] transition-colors">info@shitalprathikshasciences.in</a>
               </p>
               <p className="text-white/60">
                 Hours: {companyData.workingHours}

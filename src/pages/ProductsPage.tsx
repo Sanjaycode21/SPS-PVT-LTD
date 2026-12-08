@@ -1,8 +1,9 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
 import { Search } from 'lucide-react';
 import productsData from '../data/products.json';
 import { ProductItem } from '../types';
 import { searchProducts } from '../utils/productSearch';
+import { deliveryMessage, submitEnquiry } from '../utils/submitEnquiry';
 
 export const ProductsPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -10,6 +11,17 @@ export const ProductsPage: React.FC = () => {
   const [enquiryProduct, setEnquiryProduct] = useState<ProductItem | null>(null);
   const [previewStructure, setPreviewStructure] = useState<{ img: string; name: string; cas: string; item: ProductItem } | null>(null);
   const [enquirySubmitted, setEnquirySubmitted] = useState(false);
+  const [sendingEnquiry, setSendingEnquiry] = useState(false);
+  const [enquiryError, setEnquiryError] = useState('');
+  const [deliverySummary, setDeliverySummary] = useState('');
+  const enquiryRequest = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    setEnquirySubmitted(false);
+    setEnquiryError('');
+    setSendingEnquiry(false);
+    return () => enquiryRequest.current?.abort();
+  }, [enquiryProduct]);
   const isDialogOpen = Boolean(previewStructure || enquiryProduct);
 
   useEffect(() => {
@@ -47,21 +59,35 @@ export const ProductsPage: React.FC = () => {
     [searchQuery, selectedCategory],
   );
 
-  const handleEnquirySubmit = (e: React.FormEvent) => {
+  const handleEnquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setEnquirySubmitted(true);
-    setTimeout(() => {
-      setEnquiryProduct(null);
-      setEnquirySubmitted(false);
-      setFormData({
-        name: '',
-        company: '',
-        email: '',
-        phone: '',
-        quantity: '',
-        message: ''
-      });
-    }, 2800);
+    if (!enquiryProduct || sendingEnquiry) return;
+    const request = new AbortController();
+    enquiryRequest.current = request;
+    const timeout = window.setTimeout(() => request.abort(), 20000);
+    setSendingEnquiry(true);
+    setEnquiryError('');
+    try {
+      const receipt = await submitEnquiry({
+        source: 'product', ...formData, enquiryType: 'Product Quotation',
+        product: { code: enquiryProduct.codeNo, name: enquiryProduct.name, cas: enquiryProduct.cas },
+        website: String(new FormData(e.currentTarget as HTMLFormElement).get('website') || ''),
+      }, request.signal);
+      if (enquiryRequest.current !== request || request.signal.aborted) return;
+      setEnquirySubmitted(true);
+      setDeliverySummary(deliveryMessage(receipt));
+      setFormData({ name: '', company: '', email: '', phone: '', quantity: '', message: '' });
+    } catch {
+      if (enquiryRequest.current === request) {
+        setEnquiryError('We could not send your enquiry. Please try again or contact us by phone or email.');
+      }
+    } finally {
+      window.clearTimeout(timeout);
+      if (enquiryRequest.current === request) {
+        enquiryRequest.current = null;
+        setSendingEnquiry(false);
+      }
+    }
   };
 
   return (
@@ -89,8 +115,8 @@ export const ProductsPage: React.FC = () => {
               Every product listed below includes its authentic chemical structure and is available for direct quotation, development batch reservation, or custom optimization under rigorous Quality by Design (QbD) control.
             </p>
             <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-sm text-white/80">
-              <a href="mailto:info@shitalprathiksha.com" className="break-all hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A65A]">
-                Inquiries: <strong className="text-white">info@shitalprathiksha.com</strong>
+              <a href="mailto:info@shitalprathikshasciences.in" className="break-all hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C5A65A]">
+                Inquiries: <strong className="text-white">info@shitalprathikshasciences.in</strong>
               </a>
               <span className="text-[#C5A65A] font-semibold">24h Turnaround</span>
             </div>
@@ -329,11 +355,12 @@ export const ProductsPage: React.FC = () => {
                   Enquiry Submitted
                 </h3>
                 <p className="text-sm text-[#26332E]/80 max-w-sm mx-auto">
-                  Thank you. Our technical synthesis team has received your inquiry for <strong>{enquiryProduct.name}</strong>. We will reply within 24 working hours.
+                  {deliverySummary} Product: <strong>{enquiryProduct.name}</strong>.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleEnquirySubmit} className="space-y-4">
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                 <div>
                   <span className="text-[10px] font-bold tracking-widest uppercase text-[#C5A65A]">
                     PRODUCT ENQUIRY PATHWAY
@@ -439,6 +466,8 @@ export const ProductsPage: React.FC = () => {
                   />
                 </div>
 
+                {enquiryError && <p role="alert" className="text-sm text-red-700">{enquiryError}</p>}
+
                 <div className="pt-2 flex justify-end space-x-3">
                   <button
                     type="button"
@@ -449,9 +478,10 @@ export const ProductsPage: React.FC = () => {
                   </button>
                   <button
                     type="submit"
+                    disabled={sendingEnquiry}
                     className="px-6 py-2.5 bg-[#123F32] text-white text-xs uppercase font-bold tracking-widest hover:bg-[#164431]"
                   >
-                    Submit Quotation Request
+                    {sendingEnquiry ? 'Sending Enquiry…' : 'Submit Quotation Request'}
                   </button>
                 </div>
               </form>

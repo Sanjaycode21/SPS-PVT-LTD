@@ -4,6 +4,9 @@ extracted_assets/
 src/assets/
 .DS_Store
 *.log
+.env
+.env.*
+!.env.example
 /*.png
 /*.jpg
 

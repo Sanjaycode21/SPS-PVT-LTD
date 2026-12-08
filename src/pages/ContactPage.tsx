@@ -1,9 +1,13 @@
 import React, { useState } from 'react';
 import { companyData } from '../data/companyData';
 import { MapPin } from 'lucide-react';
+import { deliveryMessage, submitEnquiry } from '../utils/submitEnquiry';
 
 export const ContactPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [deliverySummary, setDeliverySummary] = useState('');
   const [formData, setFormData] = useState({
     fullName: '',
     companyName: '',
@@ -13,9 +17,25 @@ export const ContactPage: React.FC = () => {
     message: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (sending) return;
+    setSending(true);
+    setSubmitError('');
+    try {
+      const receipt = await submitEnquiry({
+        source: 'contact', name: formData.fullName, company: formData.companyName,
+        email: formData.email, phone: formData.phone,
+        enquiryType: formData.enquiryType, message: formData.message,
+        website: String(new FormData(e.currentTarget as HTMLFormElement).get('website') || ''),
+      }, AbortSignal.timeout(20000));
+      setDeliverySummary(deliveryMessage(receipt));
+      setSubmitted(true);
+    } catch {
+      setSubmitError('We could not send your enquiry. Please try again or contact us by phone or email.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {
@@ -108,10 +128,10 @@ export const ContactPage: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <span className="text-[#26332E]/60 uppercase font-semibold">Official Email:</span>
                     <a
-                      href="mailto:info@shitalprathiksha.com"
+                      href="mailto:info@shitalprathikshasciences.in"
                       className="font-medium text-[#123F32] hover:text-[#C5A65A] transition-colors"
                     >
-                      info@shitalprathiksha.com
+                      info@shitalprathikshasciences.in
                     </a>
                   </div>
                 </div>
@@ -146,10 +166,10 @@ export const ContactPage: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <span className="text-[#26332E]/60 uppercase font-semibold">Direct Facility:</span>
                     <a
-                      href="mailto:info@shitalprathiksha.com"
+                      href="mailto:info@shitalprathikshasciences.in"
                       className="font-medium text-[#123F32] hover:text-[#C5A65A] transition-colors"
                     >
-                      info@shitalprathiksha.com
+                      info@shitalprathikshasciences.in
                     </a>
                   </div>
                   <div className="flex items-center justify-between">
@@ -233,10 +253,10 @@ export const ContactPage: React.FC = () => {
                   </div>
                   <div className="space-y-2">
                     <h4 className="text-2xl font-bold text-[#123F32]">
-                      Inquiry Dispatched Successfully
+                      Enquiry Submitted
                     </h4>
                     <p className="text-sm text-[#26332E]/80 max-w-md mx-auto leading-relaxed">
-                      Thank you, <strong>{formData.fullName}</strong>. Your communication regarding <strong>{formData.enquiryType}</strong> has been routed to our technical development desk.
+                      Thank you, <strong>{formData.fullName}</strong>. {deliverySummary}
                     </p>
                   </div>
                   <div className="p-4 bg-[#F7F8F4] max-w-md mx-auto text-xs text-[#26332E]/70 text-left space-y-1 border border-[#123F32]/10">
@@ -253,6 +273,7 @@ export const ContactPage: React.FC = () => {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
                   
                   {/* Name and Company */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -352,6 +373,8 @@ export const ContactPage: React.FC = () => {
                     />
                   </div>
 
+                  {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
+
                   {/* Action Buttons */}
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div className="text-[11px] text-[#26332E]/60">
@@ -359,9 +382,10 @@ export const ContactPage: React.FC = () => {
                     </div>
                     <button
                       type="submit"
+                      disabled={sending}
                       className="w-full sm:w-auto px-8 py-4 bg-[#123F32] text-white font-sans text-xs font-bold tracking-widest uppercase hover:bg-[#164431] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A65A]"
                     >
-                      Transmit Project Enquiry
+                      {sending ? 'Sending Enquiry…' : 'Transmit Project Enquiry'}
                     </button>
                   </div>
 

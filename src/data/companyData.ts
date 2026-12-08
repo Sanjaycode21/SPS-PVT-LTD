@@ -27,7 +27,7 @@ export const companyData = {
     country: "India",
     pincode: "500058",
     phone: "+91 7416163582",
-    email: "info@shitalprathiksha.com",
+    email: "info@shitalprathikshasciences.in",
     rawAddress: "Plot No. 12-111, street no: 6, CYR colony, Almasguda, Hyderabad, Pin code: 500058."
   },
   
@@ -40,7 +40,7 @@ export const companyData = {
     country: "India",
     pincode: "500051",
     phone: "+91 8691921888",
-    email: "info@shitalprathiksha.com",
+    email: "info@shitalprathikshasciences.in",
     rawAddress: "Plot No. 202, Navodaya Industrial Park, IDA Cherlapally, Phase-V, Hyderabad, Pin code: 500051."
   },
   
