@@ -1,10 +1,16 @@
 import { TeamMember } from '../types';
 
+const facilityMapAddress = 'Shital Pratiksha Sciences Pvt Ltd, Navodaya Industrial Park, Plot No. 202, Phase V, Cherlapalli, Hyderabad, Secunderabad, Telangana 500051';
+const encodedMapAddress = encodeURIComponent(facilityMapAddress);
+
 export const companyData = {
   name: "SHITAL PRATHIKSHA SCIENCES PVT. LTD.",
   tagline: "Developing Nature's Potential through Research and Development",
   inception: "2026",
-  mapsUrl: "https://maps.app.goo.gl/zrmUG26imWLt46bLA?g_st=aw",
+  mapsAddress: facilityMapAddress,
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodedMapAddress}`,
+  mapsDirectionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodedMapAddress}`,
+  mapsEmbedUrl: `https://www.google.com/maps?q=${encodedMapAddress}&z=17&output=embed`,
   shortDescription: "SHITAL PRATHIKSHA SCIENCES PVT LTD brings together advanced research and global experience with the vision of paving the way to affordable healthcare to millions around the world. Our comprehensive range of services covers everything from API Intermediates, CRAMS, Fine Chemicals and Impurities.",
   detailedDescription: "Since our inception in 2026, we have worked to achieve the perfect synthesis of Process Research and Development, Facilitating Manufacture, and the Trading and Supply of Intermediates. Today, our team of industry-leading researchers work in partnership with renowned drug manufacturers around the world to develop the pharmaceutical base for a healthier future.",
   

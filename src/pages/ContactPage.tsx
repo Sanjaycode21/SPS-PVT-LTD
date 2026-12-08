@@ -161,18 +161,43 @@ export const ContactPage: React.FC = () => {
                 </div>
               </div>
 
-              <a
-                href={companyData.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 p-6 bg-white border border-[#123F32]/20 text-[#123F32] hover:bg-[#EAECE4] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#123F32]"
-              >
-                <MapPin className="h-6 w-6 shrink-0" aria-hidden="true" />
-                <span>
-                  <span className="block text-base font-bold">Find us on Google Maps</span>
-                  <span className="block text-sm text-[#26332E]/70 mt-1">View our location and get directions</span>
-                </span>
-              </a>
+              <section aria-labelledby="facility-map-title" className="bg-white border border-[#123F32]/20 overflow-hidden">
+                <div className="flex items-start gap-3 p-6">
+                  <MapPin className="h-6 w-6 shrink-0 text-[#123F32]" aria-hidden="true" />
+                  <div>
+                    <h3 id="facility-map-title" className="text-lg font-bold text-[#123F32]">Find our R&amp;D facility</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#26332E]/75">{companyData.mapsAddress}</p>
+                  </div>
+                </div>
+                <iframe
+                  title="Google Maps preview of Shital Pratiksha Sciences R&D facility in Cherlapalli"
+                  src={companyData.mapsEmbedUrl}
+                  width="600"
+                  height="350"
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="block w-full h-72 sm:h-80 border-0"
+                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-5 border-t border-[#123F32]/10">
+                  <a
+                    href={companyData.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3 border border-[#123F32]/30 text-center text-sm font-semibold text-[#123F32] hover:bg-[#F7F8F4] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#123F32]"
+                  >
+                    Open in Google Maps
+                  </a>
+                  <a
+                    href={companyData.mapsDirectionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3 bg-[#123F32] text-center text-sm font-semibold text-white hover:bg-[#164431] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123F32]"
+                  >
+                    Get Directions
+                  </a>
+                </div>
+              </section>
 
               {/* Research Protocol Note */}
               <div className="p-6 bg-[#123F32] text-white space-y-2">
