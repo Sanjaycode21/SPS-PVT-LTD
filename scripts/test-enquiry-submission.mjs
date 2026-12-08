@@ -13,7 +13,7 @@ test('sends enquiry details and accepts a confirmed receipt', async t => {
     assert.equal(url, '/api/enquiries');
     assert.equal(options.method, 'POST');
     assert.deepEqual(JSON.parse(options.body), enquiry);
-    return Response.json({ success: true, enquiryId: 'enquiry-test-1', delivery: { email: 'sent', whatsapp: 'sent' } }, { status: 201 });
+    return Response.json({ success: true, enquiryId: 'enquiry-test-1', delivery: { email: 'sent', whatsapp: 'manual' }, whatsappUrl: 'https://wa.me/917416163582?text=Test' }, { status: 201 });
   });
   assert.equal((await submitEnquiry(enquiry)).enquiryId, 'enquiry-test-1');
 });
@@ -34,9 +34,17 @@ test('does not mistake the static site HTML fallback or an unconfirmed response 
   await assert.rejects(submitEnquiry(enquiry));
 });
 
-test('partial delivery explicitly identifies the failed notification channel', async t => {
-  const receipt = { success: true, enquiryId: 'partial-1', delivery: { email: 'sent', whatsapp: 'failed' } };
+test('email failure is stated honestly while the WhatsApp draft remains available', async t => {
+  const receipt = { success: true, enquiryId: 'partial-1', delivery: { email: 'failed', whatsapp: 'manual' }, whatsappUrl: 'https://wa.me/917416163582?text=Test' };
   t.mock.method(globalThis, 'fetch', async () => Response.json(receipt, { status: 202 }));
   const result = await submitEnquiry(enquiry);
-  assert.equal(deliveryMessage(result), 'Your enquiry was sent by email. The WhatsApp notification is temporarily unavailable.');
+  assert.equal(deliveryMessage(result), 'Your email could not be sent. Please open the WhatsApp draft and tap Send to send your enquiry.');
+});
+
+test('rejects unsafe WhatsApp links and automatic-delivery claims', async t => {
+  const receipt = { success: true, enquiryId: 'test', delivery: { email: 'sent', whatsapp: 'manual' }, whatsappUrl: 'https://evil.example/?text=Test' };
+  const mocked = t.mock.method(globalThis, 'fetch', async () => Response.json(receipt));
+  await assert.rejects(submitEnquiry(enquiry));
+  mocked.mock.mockImplementation(async () => Response.json({ ...receipt, whatsappUrl: 'https://wa.me/917416163582?text=Test', delivery: { email: 'sent', whatsapp: 'sent' } }));
+  await assert.rejects(submitEnquiry(enquiry));
 });

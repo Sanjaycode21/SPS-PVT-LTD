@@ -1,3 +1,5 @@
+import { isWhatsAppDraftUrl } from './whatsappDraft.ts';
+
 export interface EnquiryPayload {
   source: 'contact' | 'product';
   name: string;
@@ -13,14 +15,14 @@ export interface EnquiryPayload {
 
 export interface EnquiryReceipt {
   enquiryId: string;
-  delivery: { email: 'sent' | 'failed'; whatsapp: 'sent' | 'failed' };
+  delivery: { email: 'sent' | 'failed'; whatsapp: 'manual' };
+  whatsappUrl: string;
 }
 
 export function deliveryMessage(receipt: EnquiryReceipt): string {
-  if (receipt.delivery.email === 'sent' && receipt.delivery.whatsapp === 'sent') return 'Your enquiry was sent by email and WhatsApp.';
   return receipt.delivery.email === 'sent'
-    ? 'Your enquiry was sent by email. The WhatsApp notification is temporarily unavailable.'
-    : 'Your enquiry was sent to WhatsApp. The email notification is temporarily unavailable.';
+    ? 'Your enquiry was sent by email. Tap Send in WhatsApp to send the prefilled message too.'
+    : 'Your email could not be sent. Please open the WhatsApp draft and tap Send to send your enquiry.';
 }
 
 export async function submitEnquiry(payload: EnquiryPayload, signal?: AbortSignal): Promise<EnquiryReceipt> {
@@ -39,9 +41,9 @@ export async function submitEnquiry(payload: EnquiryPayload, signal?: AbortSigna
   if (!('delivery' in receipt) || !receipt.delivery || typeof receipt.delivery !== 'object'
     || !('email' in receipt.delivery) || !('whatsapp' in receipt.delivery)
     || !['sent', 'failed'].includes(String(receipt.delivery.email))
-    || !['sent', 'failed'].includes(String(receipt.delivery.whatsapp))
-    || (receipt.delivery.email !== 'sent' && receipt.delivery.whatsapp !== 'sent')) {
-    throw new Error('No delivery confirmation was returned');
+    || receipt.delivery.whatsapp !== 'manual'
+    || !('whatsappUrl' in receipt) || !isWhatsAppDraftUrl(receipt.whatsappUrl)) {
+    throw new Error('No valid WhatsApp draft was returned');
   }
   return receipt as EnquiryReceipt;
 }

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:api": "node --env-file-if-exists=.env server/index.mjs",
-    "test:enquiries": "node --experimental-strip-types --test scripts/test-enquiry-submission.mjs scripts/test-enquiry-api.mjs",
+    "test:enquiries": "node --experimental-strip-types --test scripts/test-enquiry-submission.mjs scripts/test-enquiry-api.mjs scripts/test-whatsapp-draft.mjs",
     "build": "tsc && vite build",
     "preview": "vite preview"
   },

@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
-import { Search } from 'lucide-react';
+import { MessageCircle, Search } from 'lucide-react';
 import productsData from '../data/products.json';
 import { ProductItem } from '../types';
 import { searchProducts } from '../utils/productSearch';
 import { deliveryMessage, submitEnquiry } from '../utils/submitEnquiry';
+import { reserveWhatsAppWindow, showWhatsAppDraft } from '../utils/whatsappDraft';
 
 export const ProductsPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -14,13 +15,20 @@ export const ProductsPage: React.FC = () => {
   const [sendingEnquiry, setSendingEnquiry] = useState(false);
   const [enquiryError, setEnquiryError] = useState('');
   const [deliverySummary, setDeliverySummary] = useState('');
+  const [whatsappUrl, setWhatsAppUrl] = useState('');
+  const pendingWhatsApp = useRef<Window | null>(null);
   const enquiryRequest = useRef<AbortController | null>(null);
 
   useEffect(() => {
     setEnquirySubmitted(false);
     setEnquiryError('');
     setSendingEnquiry(false);
-    return () => enquiryRequest.current?.abort();
+    setWhatsAppUrl('');
+    return () => {
+      enquiryRequest.current?.abort();
+      pendingWhatsApp.current?.close();
+      pendingWhatsApp.current = null;
+    };
   }, [enquiryProduct]);
   const isDialogOpen = Boolean(previewStructure || enquiryProduct);
 
@@ -67,6 +75,7 @@ export const ProductsPage: React.FC = () => {
     const timeout = window.setTimeout(() => request.abort(), 20000);
     setSendingEnquiry(true);
     setEnquiryError('');
+    pendingWhatsApp.current = reserveWhatsAppWindow();
     try {
       const receipt = await submitEnquiry({
         source: 'product', ...formData, enquiryType: 'Product Quotation',
@@ -76,9 +85,14 @@ export const ProductsPage: React.FC = () => {
       if (enquiryRequest.current !== request || request.signal.aborted) return;
       setEnquirySubmitted(true);
       setDeliverySummary(deliveryMessage(receipt));
+      setWhatsAppUrl(receipt.whatsappUrl);
+      showWhatsAppDraft(pendingWhatsApp.current, receipt.whatsappUrl);
+      pendingWhatsApp.current = null;
       setFormData({ name: '', company: '', email: '', phone: '', quantity: '', message: '' });
     } catch {
       if (enquiryRequest.current === request) {
+        pendingWhatsApp.current?.close();
+        pendingWhatsApp.current = null;
         setEnquiryError('We could not send your enquiry. Please try again or contact us by phone or email.');
       }
     } finally {
@@ -349,14 +363,18 @@ export const ProductsPage: React.FC = () => {
             {enquirySubmitted ? (
               <div className="py-8 text-center space-y-4">
                 <div className="w-12 h-12 bg-[#123F32] text-white flex items-center justify-center mx-auto text-xl font-bold">
-                  ✓
+                  <MessageCircle className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h3 className="text-2xl font-bold text-[#123F32]">
-                  Enquiry Submitted
+                  Finish your WhatsApp enquiry
                 </h3>
                 <p className="text-sm text-[#26332E]/80 max-w-sm mx-auto">
                   {deliverySummary} Product: <strong>{enquiryProduct.name}</strong>.
                 </p>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center px-6 py-3 bg-[#123F32] text-white text-sm font-bold hover:bg-[#164431] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123F32]">
+                  Open WhatsApp draft
+                </a>
+                <p className="text-sm text-[#26332E]/70">If WhatsApp did not open, use this button. Tap Send in WhatsApp to send the message.</p>
               </div>
             ) : (
               <form onSubmit={handleEnquirySubmit} className="space-y-4">
@@ -466,6 +484,7 @@ export const ProductsPage: React.FC = () => {
                   />
                 </div>
 
+                <p className="text-sm text-[#26332E]/70">We’ll email your enquiry and open a WhatsApp draft. Tap Send in WhatsApp to finish.</p>
                 {enquiryError && <p role="alert" className="text-sm text-red-700">{enquiryError}</p>}
 
                 <div className="pt-2 flex justify-end space-x-3">
@@ -481,7 +500,7 @@ export const ProductsPage: React.FC = () => {
                     disabled={sendingEnquiry}
                     className="px-6 py-2.5 bg-[#123F32] text-white text-xs uppercase font-bold tracking-widest hover:bg-[#164431]"
                   >
-                    {sendingEnquiry ? 'Sending Enquiry…' : 'Submit Quotation Request'}
+                    {sendingEnquiry ? 'Preparing Enquiry…' : 'Email & Open WhatsApp'}
                   </button>
                 </div>
               </form>

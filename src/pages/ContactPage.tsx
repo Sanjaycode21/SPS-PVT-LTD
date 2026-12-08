@@ -1,13 +1,17 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { companyData } from '../data/companyData';
-import { MapPin } from 'lucide-react';
+import { MapPin, MessageCircle } from 'lucide-react';
 import { deliveryMessage, submitEnquiry } from '../utils/submitEnquiry';
+import { reserveWhatsAppWindow, showWhatsAppDraft } from '../utils/whatsappDraft';
 
 export const ContactPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [deliverySummary, setDeliverySummary] = useState('');
+  const [whatsappUrl, setWhatsAppUrl] = useState('');
+  const pendingWhatsApp = useRef<Window | null>(null);
+  useEffect(() => () => pendingWhatsApp.current?.close(), []);
   const [formData, setFormData] = useState({
     fullName: '',
     companyName: '',
@@ -22,6 +26,7 @@ export const ContactPage: React.FC = () => {
     if (sending) return;
     setSending(true);
     setSubmitError('');
+    pendingWhatsApp.current = reserveWhatsAppWindow();
     try {
       const receipt = await submitEnquiry({
         source: 'contact', name: formData.fullName, company: formData.companyName,
@@ -30,8 +35,13 @@ export const ContactPage: React.FC = () => {
         website: String(new FormData(e.currentTarget as HTMLFormElement).get('website') || ''),
       }, AbortSignal.timeout(20000));
       setDeliverySummary(deliveryMessage(receipt));
+      setWhatsAppUrl(receipt.whatsappUrl);
+      showWhatsAppDraft(pendingWhatsApp.current, receipt.whatsappUrl);
+      pendingWhatsApp.current = null;
       setSubmitted(true);
     } catch {
+      pendingWhatsApp.current?.close();
+      pendingWhatsApp.current = null;
       setSubmitError('We could not send your enquiry. Please try again or contact us by phone or email.');
     } finally {
       setSending(false);
@@ -40,6 +50,7 @@ export const ContactPage: React.FC = () => {
 
   const handleReset = () => {
     setSubmitted(false);
+    setWhatsAppUrl('');
     setFormData({
       fullName: '',
       companyName: '',
@@ -249,16 +260,20 @@ export const ContactPage: React.FC = () => {
               {submitted ? (
                 <div className="py-12 text-center space-y-6">
                   <div className="w-16 h-16 bg-[#123F32] text-white flex items-center justify-center mx-auto text-2xl font-bold">
-                    ✓
+                    <MessageCircle className="h-7 w-7" aria-hidden="true" />
                   </div>
                   <div className="space-y-2">
                     <h4 className="text-2xl font-bold text-[#123F32]">
-                      Enquiry Submitted
+                      Finish your WhatsApp enquiry
                     </h4>
                     <p className="text-sm text-[#26332E]/80 max-w-md mx-auto leading-relaxed">
                       Thank you, <strong>{formData.fullName}</strong>. {deliverySummary}
                     </p>
                   </div>
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex justify-center px-8 py-3 bg-[#123F32] text-white text-sm font-bold hover:bg-[#164431] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#123F32]">
+                    Open WhatsApp draft
+                  </a>
+                  <p className="text-sm text-[#26332E]/70">If WhatsApp did not open, use the button above. The message is sent only when you tap Send in WhatsApp.</p>
                   <div className="p-4 bg-[#F7F8F4] max-w-md mx-auto text-xs text-[#26332E]/70 text-left space-y-1 border border-[#123F32]/10">
                     <div>Organization: <strong className="text-[#123F32]">{formData.companyName}</strong></div>
                     <div>Email: <strong className="text-[#123F32]">{formData.email}</strong></div>
@@ -373,6 +388,7 @@ export const ContactPage: React.FC = () => {
                     />
                   </div>
 
+                  <p className="text-sm text-[#26332E]/70">We’ll email your enquiry and open WhatsApp with a prefilled message. Tap Send in WhatsApp to finish.</p>
                   {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
 
                   {/* Action Buttons */}
@@ -385,7 +401,7 @@ export const ContactPage: React.FC = () => {
                       disabled={sending}
                       className="w-full sm:w-auto px-8 py-4 bg-[#123F32] text-white font-sans text-xs font-bold tracking-widest uppercase hover:bg-[#164431] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A65A]"
                     >
-                      {sending ? 'Sending Enquiry…' : 'Transmit Project Enquiry'}
+                      {sending ? 'Preparing Enquiry…' : 'Email & Open WhatsApp'}
                     </button>
                   </div>
 

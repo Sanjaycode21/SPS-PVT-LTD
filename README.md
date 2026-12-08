@@ -2,43 +2,37 @@
 
 ## Enquiry delivery
 
-The Contact form and product enquiry form POST to `/api/enquiries`. The server sends a full email to **info@shitalprathikshasciences.in** using Resend and a WhatsApp notification to **+91 7416163582** using Meta's WhatsApp Cloud API. There is no database, admin portal, or enquiry file storage.
+Both the Contact form and product enquiry form use `/api/enquiries` to email **info@shitalprathikshasciences.in** through Resend. The server also prepares a WhatsApp click-to-chat URL addressed to **+91 7416163582**, containing the full enquiry and product details. The visitor must tap **Send** inside WhatsApp; opening the draft never counts as WhatsApp delivery.
 
-### Configure delivery
+There is no database, admin portal, or enquiry file storage. WhatsApp does not require API credentials, an approved template, or a paid messaging integration.
 
-Copy `.env.example` to `.env` locally, or set its values in your hosting platform's server environment. Keep all credentials server-side; never use `VITE_` variables for API keys.
+### Configure email
 
-- `RESEND_API_KEY`: a sending API key from Resend. Verify `shitalprathikshasciences.in` in Resend and set `ENQUIRY_FROM_EMAIL` to a sender on that verified domain. Visitor email addresses are used as Reply-To, never From.
-- `WHATSAPP_ACCESS_TOKEN`: a WhatsApp Cloud API token with permission to send messages.
-- `WHATSAPP_PHONE_NUMBER_ID`: the registered **sender's** phone-number ID. The sender must be able to message the recipient, +91 7416163582; do not configure that same number as both sender and recipient.
-- `WHATSAPP_GRAPH_VERSION`: a supported Graph API version for the configured Meta app.
-- `WHATSAPP_TEMPLATE_NAME` and `WHATSAPP_TEMPLATE_LANGUAGE`: the approved notification template and its exact language code. Ensure the recipient has opted in to these enquiry alerts.
+Copy `.env.example` to `.env` locally, or add the values in Vercel Project Settings > Environment Variables. Keep credentials server-side; never prefix API keys with `VITE_`.
+
+- `RESEND_API_KEY`: a Resend sending key.
+- `ENQUIRY_FROM_EMAIL`: a sender on your verified domain, such as `Shital Prathiksha Sciences <website@shitalprathikshasciences.in>`. Visitor email is used as Reply-To.
 - `ENQUIRY_ALLOWED_ORIGIN`: the production website origin, including `https://`.
-- `TRUST_PROXY`: enable only if the hosting proxy overwrites X-Forwarded-For. The endpoint has an in-memory per-IP limit; this is per function instance, not a distributed limit. Use the host's firewall/rate limiting for public production traffic.
+- `TRUST_PROXY`: enable only behind a proxy that overwrites X-Forwarded-For. The endpoint's in-memory rate limit is per instance; use Vercel's firewall/rate limiting for production traffic.
 
-Create an approved WhatsApp body template with these **nine positional variables**, in order:
+### Test before contacting the client
 
-```text
-New SPS website enquiry. Reference: {{1}}
-Name: {{2}}
-Company: {{3}}
-Email: {{4}}
-Phone: {{5}}
-Enquiry: {{6}}
-Product code: {{7}}
-Quantity: {{8}}
-Message: {{9}}
-Full details are in the enquiry email.
-```
+Set `ENQUIRY_TEST_MODE=true`, `ENQUIRY_TEST_EMAIL` to your own email, and `ENQUIRY_TEST_WHATSAPP` to your own international phone number (`+91...`). Both test destinations must be valid; incomplete settings never fall back to the client's destinations. Test email subjects start with `[TEST]`.
 
-WhatsApp fields are shortened to fit notification limits. The email includes the complete message and, for product enquiries, the product name, code, CAS number, and quantity.
+For an unverified Resend trial account, use `SPS Website Test <onboarding@resend.dev>` as the sender and the account owner's email as the test recipient. Disable test mode and restore the verified production sender before accepting real enquiries.
+
+### Visitor flow
+
+Submitting reserves a new tab while the email request is processed, then opens the prefilled WhatsApp draft. The confirmation screen always includes an **Open WhatsApp draft** link in case popups are blocked or the tab was closed. The visitor reviews the message and taps **Send** in WhatsApp.
+
+If email fails or is not configured, the WhatsApp draft still opens and the screen explicitly states that email was not sent. Invalid input or an unavailable server leaves the input intact and shows an error. Provider acceptance confirms email submission, not final inbox delivery. The website cannot confirm whether the visitor sent the WhatsApp message. There is no retry queue or delivery history; retrying after an uncertain network failure can produce duplicate emails.
 
 ### Run and deploy
 
-Use Node 22 or newer. Run `npm run dev:api` in one terminal and `npm run dev` in another. Vite proxies `/api` to the local API on port 3001. Run delivery tests with `npm run test:enquiries` (all provider calls are mocked).
+Use Node 22 or newer. Run `npm run dev:api` and `npm run dev` in separate terminals. Vite proxies `/api` to the local backend on port 3001.
 
-Vercel is configured in `vercel.json`: Vite build (`npm run build`), output `dist`, and a 30-second function limit. Deploy the repository with `api/enquiries.js` and `server/enquiries.mjs` included. In Vercel Project Settings → Environment Variables, add the values from `.env.example` for the Production environment (and Preview if needed), then redeploy. The `/api/enquiries` function serves both forms. Set `ENQUIRY_ALLOWED_ORIGIN` to the deployed website's origin. Set `TRUST_PROXY=true` only when requests reach this function through Vercel's trusted proxy. A static-only deployment cannot send notifications. The standalone development API binds to localhost and is intended to sit behind a same-origin proxy.
+Run `npm run test:enquiries` for API, form-receipt and WhatsApp-draft tests. Provider requests and browser windows are mocked in this suite. `scripts/test-live-email.mjs` is an explicit single-email test that reads its configuration from stdin; do not use a real API key in a command argument or tracked file.
 
-The server reports success only after at least one provider accepts the message and returns its message ID. If only one channel accepts, the form explicitly identifies the unavailable channel. If both fail or configuration is missing, the form retains the visitor's input and shows an error. Provider acceptance does not guarantee final inbox/handset delivery; no delivery-webhook history or automatic retry queue is stored. Submitting again after an uncertain network failure can send duplicate notifications.
+Vercel uses `vercel.json`: Vite build (`npm run build`), output `dist`, and `api/enquiries.js` with `server/enquiries.mjs`. Add the email environment variables to Vercel and redeploy. A static-only deployment cannot send email. The standalone development API binds to localhost and is intended to sit behind a same-origin proxy.
 
-Provider documentation: [Resend Send Email](https://resend.com/docs/api-reference/emails/send-email), [WhatsApp template messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview), [Vercel Node functions](https://vercel.com/docs/functions/runtimes/node-js).
+Documentation: [Resend Send Email](https://resend.com/docs/api-reference/emails/send-email), [Vercel Node functions](https://vercel.com/docs/functions/runtimes/node-js).

@@ -5,8 +5,6 @@ import { createEnquiryHandler, ENQUIRY_EMAIL, ENQUIRY_WHATSAPP } from '../server
 
 const env = {
   RESEND_API_KEY: 'test-email-secret', ENQUIRY_FROM_EMAIL: 'Website <website@example.com>',
-  WHATSAPP_ACCESS_TOKEN: 'test-whatsapp-secret', WHATSAPP_PHONE_NUMBER_ID: '123456789',
-  WHATSAPP_GRAPH_VERSION: 'v27.0', WHATSAPP_TEMPLATE_NAME: 'sps_website_enquiry', WHATSAPP_TEMPLATE_LANGUAGE: 'en',
 };
 const enquiry = {
   source: 'contact', name: 'Test Visitor', company: 'Example Company', email: 'visitor@example.com',
@@ -29,21 +27,23 @@ async function start(t, options = {}) {
   return { send, calls, url };
 }
 
-test('contact submission sends both notifications to the fixed client destinations', async t => {
+test('contact submission emails the client and prepares a manual WhatsApp draft', async t => {
   const { send, calls } = await start(t);
   const response = await send({ ...enquiry, to: 'attacker@example.com', whatsapp: '99999999' });
   assert.equal(response.status, 201);
   const receipt = await response.json();
   assert.equal(receipt.success, true);
-  assert.deepEqual(receipt.delivery, { email: 'sent', whatsapp: 'sent' });
+  assert.deepEqual(receipt.delivery, { email: 'sent', whatsapp: 'manual' });
   const mail = calls.find(call => call.url.includes('resend.com'));
   assert.deepEqual(mail.body.to, [ENQUIRY_EMAIL]);
   assert.equal(mail.body.reply_to, enquiry.email);
   assert.ok(mail.body.text.includes(enquiry.message));
   assert.ok(mail.init.headers['Idempotency-Key'].includes(receipt.enquiryId));
-  const whatsapp = calls.find(call => call.url.includes('graph.facebook.com'));
-  assert.equal(whatsapp.body.to, ENQUIRY_WHATSAPP);
-  assert.equal(whatsapp.body.template.components[0].parameters.length, 9);
+  const draft = new URL(receipt.whatsappUrl);
+  assert.equal(draft.hostname, 'wa.me');
+  assert.equal(draft.pathname, '/' + ENQUIRY_WHATSAPP);
+  assert.ok(draft.searchParams.get('text').includes(enquiry.message));
+  assert.equal(calls.length, 1); // Only email is sent automatically.
 });
 
 test('product notifications include product identifiers and the requested quantity', async t => {
@@ -71,40 +71,43 @@ test('method, content type, origin and body size are checked before sending', as
   assert.equal(calls.length, 0);
 });
 
-test('partial failure is reported accurately while retaining the successful notification', async t => {
-  const { send } = await start(t, { fetchImpl: async url => url.includes('resend.com')
-    ? Response.json({ id: 'email-1' }) : Response.json({ error: 'Rejected' }, { status: 401 }) });
+test('email failure keeps the WhatsApp draft available for manual sending', async t => {
+  const { send } = await start(t, { fetchImpl: async () => Response.json({ error: 'Rejected' }, { status: 401 }) });
   const response = await send();
   assert.equal(response.status, 202);
-  assert.deepEqual((await response.json()).delivery, { email: 'sent', whatsapp: 'failed' });
+  const receipt = await response.json();
+  assert.deepEqual(receipt.delivery, { email: 'failed', whatsapp: 'manual' });
+  assert.ok(new URL(receipt.whatsappUrl).searchParams.get('text').includes(enquiry.name));
 });
 
-test('provider failures do not produce a success receipt or expose credentials', async t => {
+test('email provider failures never claim email delivery or expose credentials', async t => {
   const { send } = await start(t, { fetchImpl: async () => { throw Error(env.RESEND_API_KEY); } });
   const response = await send();
-  assert.equal(response.status, 503);
+  assert.equal(response.status, 202);
   const body = await response.text();
-  assert.equal(JSON.parse(body).success, false);
+  assert.equal(JSON.parse(body).delivery.email, 'failed');
   assert.ok(!body.includes(env.RESEND_API_KEY));
 });
 
-test('missing credentials fail honestly without attempting provider requests', async t => {
+test('manual WhatsApp works without any API credentials and email is reported unavailable', async t => {
   let count = 0;
   const { send } = await start(t, { env: {}, fetchImpl: async () => { count++; throw Error('Unexpected request'); } });
-  assert.equal((await send()).status, 503);
+  const receipt = await (await send()).json();
+  assert.deepEqual(receipt.delivery, { email: 'failed', whatsapp: 'manual' });
+  assert.ok(receipt.whatsappUrl.startsWith('https://wa.me/'));
   assert.equal(count, 0);
 });
 
 test('provider HTTP success without message IDs is not treated as delivery', async t => {
   const { send } = await start(t, { fetchImpl: async () => Response.json({}) });
-  assert.equal((await send()).status, 503);
+  assert.equal((await (await send()).json()).delivery.email, 'failed');
 });
 
 test('repeated submissions are rate limited', async t => {
   const { send, calls } = await start(t);
   for (let i = 0; i < 10; i++) assert.equal((await send()).status, 201);
   assert.equal((await send()).status, 429);
-  assert.equal(calls.length, 20);
+  assert.equal(calls.length, 10);
 });
 
 test('accepts the pre-parsed request body supplied by a Vercel Function', async () => {
@@ -122,5 +125,23 @@ test('accepts the pre-parsed request body supplied by a Vercel Function', async 
     socket: { remoteAddress: '127.0.0.1' },
   }, response);
   assert.equal(status, 201);
-  assert.deepEqual(result.delivery, { email: 'sent', whatsapp: 'sent' });
+  assert.deepEqual(result.delivery, { email: 'sent', whatsapp: 'manual' });
+});
+
+test('server-side test mode routes both channels to test destinations only', async t => {
+  const { send, calls } = await start(t, { env: { ...env, ENQUIRY_TEST_MODE: 'true', ENQUIRY_TEST_EMAIL: 'tester@example.com', ENQUIRY_TEST_WHATSAPP: '+919999999999' } });
+  const response = await send();
+  assert.equal(response.status, 201);
+  const mail = calls.find(call => call.url.includes('resend.com'));
+  assert.deepEqual(mail.body.to, ['tester@example.com']);
+  assert.ok(mail.body.subject.startsWith('[TEST]'));
+  const draft = new URL((await response.json()).whatsappUrl);
+  assert.equal(draft.pathname, '/919999999999');
+  assert.equal(calls.length, 1);
+});
+
+test('incomplete test mode never falls back to the client destinations', async t => {
+  const { send, calls } = await start(t, { env: { ...env, ENQUIRY_TEST_MODE: 'true', ENQUIRY_TEST_EMAIL: 'tester@example.com' } });
+  assert.equal((await send()).status, 500);
+  assert.equal(calls.length, 0);
 });
