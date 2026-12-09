@@ -3,8 +3,8 @@ import { MessageCircle, Search } from 'lucide-react';
 import productsData from '../data/products.json';
 import { ProductItem } from '../types';
 import { searchProducts } from '../utils/productSearch';
-import { deliveryMessage, submitEnquiry } from '../utils/submitEnquiry';
-import { reserveWhatsAppWindow, showWhatsAppDraft } from '../utils/whatsappDraft';
+import { deliveryMessage, submitEnquiry, type EnquiryPayload } from '../utils/submitEnquiry';
+import { buildWhatsAppDraft, openWhatsAppDraft } from '../utils/whatsappDraft';
 
 export const ProductsPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -13,21 +13,16 @@ export const ProductsPage: React.FC = () => {
   const [previewStructure, setPreviewStructure] = useState<{ img: string; name: string; cas: string; item: ProductItem } | null>(null);
   const [enquirySubmitted, setEnquirySubmitted] = useState(false);
   const [sendingEnquiry, setSendingEnquiry] = useState(false);
-  const [enquiryError, setEnquiryError] = useState('');
   const [deliverySummary, setDeliverySummary] = useState('');
   const [whatsappUrl, setWhatsAppUrl] = useState('');
-  const pendingWhatsApp = useRef<Window | null>(null);
   const enquiryRequest = useRef<AbortController | null>(null);
 
   useEffect(() => {
     setEnquirySubmitted(false);
-    setEnquiryError('');
     setSendingEnquiry(false);
     setWhatsAppUrl('');
     return () => {
       enquiryRequest.current?.abort();
-      pendingWhatsApp.current?.close();
-      pendingWhatsApp.current = null;
     };
   }, [enquiryProduct]);
   const isDialogOpen = Boolean(previewStructure || enquiryProduct);
@@ -70,30 +65,28 @@ export const ProductsPage: React.FC = () => {
   const handleEnquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!enquiryProduct || sendingEnquiry) return;
+    const payload: EnquiryPayload = {
+      source: 'product', ...formData, enquiryType: 'Product Quotation',
+      product: { code: enquiryProduct.codeNo, name: enquiryProduct.name, cas: enquiryProduct.cas },
+      website: String(new FormData(e.currentTarget as HTMLFormElement).get('website') || ''),
+    };
+    const draft = buildWhatsAppDraft(payload, __ENQUIRY_WHATSAPP_RECIPIENT__);
     const request = new AbortController();
     enquiryRequest.current = request;
     const timeout = window.setTimeout(() => request.abort(), 20000);
+    setWhatsAppUrl(draft);
     setSendingEnquiry(true);
-    setEnquiryError('');
-    pendingWhatsApp.current = reserveWhatsAppWindow();
+    setEnquirySubmitted(true);
+    setDeliverySummary('Your WhatsApp draft is ready. Sending your email enquiry…');
+    openWhatsAppDraft(draft);
     try {
-      const receipt = await submitEnquiry({
-        source: 'product', ...formData, enquiryType: 'Product Quotation',
-        product: { code: enquiryProduct.codeNo, name: enquiryProduct.name, cas: enquiryProduct.cas },
-        website: String(new FormData(e.currentTarget as HTMLFormElement).get('website') || ''),
-      }, request.signal);
+      const receipt = await submitEnquiry(payload, request.signal);
       if (enquiryRequest.current !== request || request.signal.aborted) return;
-      setEnquirySubmitted(true);
       setDeliverySummary(deliveryMessage(receipt));
-      setWhatsAppUrl(receipt.whatsappUrl);
-      showWhatsAppDraft(pendingWhatsApp.current, receipt.whatsappUrl);
-      pendingWhatsApp.current = null;
-      setFormData({ name: '', company: '', email: '', phone: '', quantity: '', message: '' });
+      if (receipt.delivery.email === 'sent') setFormData({ name: '', company: '', email: '', phone: '', quantity: '', message: '' });
     } catch {
       if (enquiryRequest.current === request) {
-        pendingWhatsApp.current?.close();
-        pendingWhatsApp.current = null;
-        setEnquiryError('We could not send your enquiry. Please try again or contact us by phone or email.');
+        setDeliverySummary('Email could not be confirmed. You can still open the WhatsApp draft below and tap Send to send your enquiry.');
       }
     } finally {
       window.clearTimeout(timeout);
@@ -484,8 +477,8 @@ export const ProductsPage: React.FC = () => {
                   />
                 </div>
 
-                <p className="text-sm text-[#26332E]/70">We’ll email your enquiry and open a WhatsApp draft. Tap Send in WhatsApp to finish.</p>
-                {enquiryError && <p role="alert" className="text-sm text-red-700">{enquiryError}</p>}
+                <p className="text-sm text-[#26332E]/70">WhatsApp opens immediately to +{__ENQUIRY_WHATSAPP_RECIPIENT__}. Tap Send there to send your enquiry. We also try to email it.</p>
+
 
                 <div className="pt-2 flex justify-end space-x-3">
                   <button

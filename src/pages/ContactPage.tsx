@@ -1,17 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { companyData } from '../data/companyData';
 import { MapPin, MessageCircle } from 'lucide-react';
-import { deliveryMessage, submitEnquiry } from '../utils/submitEnquiry';
-import { reserveWhatsAppWindow, showWhatsAppDraft } from '../utils/whatsappDraft';
+import { deliveryMessage, submitEnquiry, type EnquiryPayload } from '../utils/submitEnquiry';
+import { buildWhatsAppDraft, openWhatsAppDraft } from '../utils/whatsappDraft';
 
 export const ContactPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
-  const [submitError, setSubmitError] = useState('');
   const [deliverySummary, setDeliverySummary] = useState('');
   const [whatsappUrl, setWhatsAppUrl] = useState('');
-  const pendingWhatsApp = useRef<Window | null>(null);
-  useEffect(() => () => pendingWhatsApp.current?.close(), []);
   const [formData, setFormData] = useState({
     fullName: '',
     companyName: '',
@@ -24,25 +21,23 @@ export const ContactPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (sending) return;
+    const payload: EnquiryPayload = {
+      source: 'contact', name: formData.fullName, company: formData.companyName,
+      email: formData.email, phone: formData.phone,
+      enquiryType: formData.enquiryType, message: formData.message,
+      website: String(new FormData(e.currentTarget as HTMLFormElement).get('website') || ''),
+    };
+    const draft = buildWhatsAppDraft(payload, __ENQUIRY_WHATSAPP_RECIPIENT__);
+    setWhatsAppUrl(draft);
     setSending(true);
-    setSubmitError('');
-    pendingWhatsApp.current = reserveWhatsAppWindow();
+    setSubmitted(true);
+    setDeliverySummary('Your WhatsApp draft is ready. Sending your email enquiry…');
+    openWhatsAppDraft(draft);
     try {
-      const receipt = await submitEnquiry({
-        source: 'contact', name: formData.fullName, company: formData.companyName,
-        email: formData.email, phone: formData.phone,
-        enquiryType: formData.enquiryType, message: formData.message,
-        website: String(new FormData(e.currentTarget as HTMLFormElement).get('website') || ''),
-      }, AbortSignal.timeout(20000));
+      const receipt = await submitEnquiry(payload, AbortSignal.timeout(20000));
       setDeliverySummary(deliveryMessage(receipt));
-      setWhatsAppUrl(receipt.whatsappUrl);
-      showWhatsAppDraft(pendingWhatsApp.current, receipt.whatsappUrl);
-      pendingWhatsApp.current = null;
-      setSubmitted(true);
     } catch {
-      pendingWhatsApp.current?.close();
-      pendingWhatsApp.current = null;
-      setSubmitError('We could not send your enquiry. Please try again or contact us by phone or email.');
+      setDeliverySummary('Email could not be confirmed. You can still open the WhatsApp draft below and tap Send to send your enquiry.');
     } finally {
       setSending(false);
     }
@@ -280,6 +275,7 @@ export const ContactPage: React.FC = () => {
                     {formData.phone && <div>Phone: <strong className="text-[#123F32]">{formData.phone}</strong></div>}
                   </div>
                   <button
+                    disabled={sending}
                     onClick={handleReset}
                     className="px-8 py-3 bg-[#123F32] text-white text-xs uppercase font-bold tracking-widest hover:bg-[#164431] transition-colors"
                   >
@@ -388,8 +384,8 @@ export const ContactPage: React.FC = () => {
                     />
                   </div>
 
-                  <p className="text-sm text-[#26332E]/70">We’ll email your enquiry and open WhatsApp with a prefilled message. Tap Send in WhatsApp to finish.</p>
-                  {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
+                  <p className="text-sm text-[#26332E]/70">WhatsApp opens immediately with your enquiry to +{__ENQUIRY_WHATSAPP_RECIPIENT__}. Tap Send in WhatsApp. We also try to send it by email.</p>
+
 
                   {/* Action Buttons */}
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">

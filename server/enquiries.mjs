@@ -1,19 +1,7 @@
 import { randomUUID } from 'node:crypto';
-
-export const ENQUIRY_EMAIL = 'info@shitalprathikshasciences.in';
-export const ENQUIRY_WHATSAPP = '917416163582';
+import { enquiryDestinations } from '../shared/enquiryRouting.mjs';
+export { ENQUIRY_EMAIL, ENQUIRY_WHATSAPP, enquiryDestinations } from '../shared/enquiryRouting.mjs';
 const MAX_BYTES = 20000;
-
-export function enquiryDestinations(env) {
-  if (env.ENQUIRY_TEST_MODE !== 'true') return { email: ENQUIRY_EMAIL, whatsapp: ENQUIRY_WHATSAPP };
-  const email = (env.ENQUIRY_TEST_EMAIL || '').trim();
-  const whatsapp = (env.ENQUIRY_TEST_WHATSAPP || '').replace(/^\+/, '');
-  // Test mode never falls back to the client's destinations if its settings are incomplete.
-  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || !/^[1-9]\d{7,14}$/.test(whatsapp)) {
-    throw new Error('test_destinations_not_configured');
-  }
-  return { email, whatsapp };
-}
 
 class RequestError extends Error {
   constructor(status, message) { super(message); this.status = status; }

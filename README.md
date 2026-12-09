@@ -23,9 +23,11 @@ For an unverified Resend trial account, use `SPS Website Test <onboarding@resend
 
 ### Visitor flow
 
-Submitting reserves a new tab while the email request is processed, then opens the prefilled WhatsApp draft. The confirmation screen always includes an **Open WhatsApp draft** link in case popups are blocked or the tab was closed. The visitor reviews the message and taps **Send** in WhatsApp.
+Submitting builds and opens the actual WhatsApp draft immediately, before requesting email delivery. It does not depend on the API being available and never waits in a blank tab. The confirmation screen always includes an **Open WhatsApp draft** link if popups are blocked. The visitor reviews the message and taps **Send** in WhatsApp. The recipient number is shown beside the submit button.
 
-If email fails or is not configured, the WhatsApp draft still opens and the screen explicitly states that email was not sent. Invalid input or an unavailable server leaves the input intact and shows an error. Provider acceptance confirms email submission, not final inbox delivery. The website cannot confirm whether the visitor sent the WhatsApp message. There is no retry queue or delivery history; retrying after an uncertain network failure can produce duplicate emails.
+If email fails, is not configured, or the API is unavailable, the WhatsApp draft and its fallback link remain available; the screen states that email was not sent or could not be confirmed. Provider acceptance confirms email submission, not final inbox delivery. The website cannot confirm whether the visitor sent the WhatsApp message. There is no retry queue or delivery history; retrying after an uncertain network failure can produce duplicate emails.
+
+Vite exposes only the public WhatsApp recipient number selected by the same `ENQUIRY_TEST_*` settings used on the server. No email API key enters the browser bundle. Changing recipient settings requires a Vercel redeployment so the browser and function use the same configuration.
 
 ### Run and deploy
 
