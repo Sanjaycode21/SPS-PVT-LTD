@@ -1,7 +1,15 @@
 import { randomUUID } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { LOGO_CONTENT_ID, renderEnquiryEmail } from './enquiryEmail.mjs';
 import { enquiryDestinations } from '../shared/enquiryRouting.mjs';
 export { ENQUIRY_EMAIL, ENQUIRY_WHATSAPP, enquiryDestinations } from '../shared/enquiryRouting.mjs';
 const MAX_BYTES = 20000;
+let logoContent;
+
+async function logoAttachment() {
+  logoContent ??= readFile(new URL('../public/images/supplied/sps-footer-logo.jpg', import.meta.url)).then(buffer => buffer.toString('base64'));
+  return { filename: 'sps-logo.jpg', content: await logoContent, content_id: LOGO_CONTENT_ID, content_type: 'image/jpeg' };
+}
 
 class RequestError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -63,6 +71,8 @@ async function sendEmail(enquiry, reference, env, fetchImpl) {
       from: env.ENQUIRY_FROM_EMAIL, to: [enquiryDestinations(env).email], reply_to: enquiry.email,
       subject: `${env.ENQUIRY_TEST_MODE === 'true' ? '[TEST] ' : ''}Website enquiry: ${enquiry.product?.code || enquiry.enquiryType}`,
       text: emailText(enquiry, reference),
+      html: renderEnquiryEmail(enquiry, reference, { testMode: env.ENQUIRY_TEST_MODE === 'true' }),
+      attachments: [await logoAttachment()],
     }),
     signal: AbortSignal.timeout(12000),
   });

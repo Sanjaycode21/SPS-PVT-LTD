@@ -38,6 +38,11 @@ test('contact submission emails the client and prepares a manual WhatsApp draft'
   assert.deepEqual(mail.body.to, [ENQUIRY_EMAIL]);
   assert.equal(mail.body.reply_to, enquiry.email);
   assert.ok(mail.body.text.includes(enquiry.message));
+  assert.ok(mail.body.html.includes('A new enquiry has arrived.'));
+  assert.ok(mail.body.html.includes('cid:sps-company-logo'));
+  assert.equal(mail.body.attachments[0].content_id, 'sps-company-logo');
+  assert.equal(mail.body.attachments[0].content_type, 'image/jpeg');
+  assert.ok(Buffer.from(mail.body.attachments[0].content, 'base64').subarray(0, 2).equals(Buffer.from([0xff, 0xd8])));
   assert.ok(mail.init.headers['Idempotency-Key'].includes(receipt.enquiryId));
   const draft = new URL(receipt.whatsappUrl);
   assert.equal(draft.hostname, 'wa.me');
@@ -52,6 +57,8 @@ test('product notifications include product identifiers and the requested quanti
   assert.equal(response.status, 201);
   const mail = calls.find(call => call.url.includes('resend.com')).body.text;
   for (const value of ['SPSN-0001', 'Test compound', '318487-86-4', '25 kg']) assert.ok(mail.includes(value));
+  const html = calls.find(call => call.url.includes('resend.com')).body.html;
+  for (const value of ['SPSN-0001', 'Test compound', '318487-86-4', '25 kg']) assert.ok(html.includes(value));
 });
 
 test('invalid visitor data and honeypot submissions never contact a provider', async t => {

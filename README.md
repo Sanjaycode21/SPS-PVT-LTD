@@ -6,6 +6,8 @@ Both the Contact form and product enquiry form use `/api/enquiries` to email **i
 
 There is no database, admin portal, or enquiry file storage. WhatsApp does not require API credentials, an approved template, or a paid messaging integration.
 
+Email notifications use a responsive, table-based HTML layout in the company's green and gold colours, with an inline CID logo, grouped contact details, an optional product quotation section, and a reply action. Every user-supplied value is escaped. The original plain-text message remains available as a fallback. Vercel includes the logo asset in the function bundle via `includeFiles`.
+
 ### Configure email
 
 Copy `.env.example` to `.env` locally, or add the values in Vercel Project Settings > Environment Variables. Keep credentials server-side; never prefix API keys with `VITE_`.
